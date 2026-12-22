@@ -1,0 +1,60 @@
+:root {
+  /* Core Brand Sapphire / Cobalt Blue (Inspired by Midnight Navy UI) */
+  --sls-primary-red: #2563eb;
+  --sls-red-glow: #3b82f6;
+  --sls-red-hover: #1d4ed8;
+  --sls-red-dark: #1e3a8a;
+  --sls-nav-active: #60a5fa;
+  --sls-hero-tag-text: #93c5fd;
+  --sls-hero-tag-border: rgba(96, 165, 250, 0.55);
+
+  /* Light Surfaces & Cool Slate-Blue Neutrals */
+  --sls-white: #ffffff;
+  --sls-soft-grey: #f3f6fc;
+  --sls-table-head: #dce6f7;
+  --sls-input-bg: #f8faff;
+  --sls-red-light: #eff6ff;
+  --sls-red-border: #bfdbfe;
+
+  /* Dark Surfaces */
+  --sls-obsidian: #080b14;
+  --sls-charcoal: #0f1629;
+  --sls-dark-base: #060913;
+  --sls-dark-mid: #0a1022;
+  --sls-dark-maroon: #111f42;
+  --sls-footer-mid: #091022;
+  --sls-footer-end: #0f1c3d;
+
+  /* Typography Colors */
+  --sls-heading: #0b1221;
+  --sls-body: #334155;
+  --sls-muted: #64748b;
+  --sls-text-light: #ffffff;
+  --sls-text-slate: #cbd5e1;
+  --sls-text-slate-bright: #e2e8f0;
+
+  /* Borders */
+  --sls-border: #e2e8f0;
+  --sls-border-crimson-soft: rgba(37, 99, 235, 0.14);
+  --sls-border-input: rgba(37, 99, 235, 0.28);
+  --sls-border-badge: rgba(37, 99, 235, 0.45);
+  --sls-border-navbar: rgba(59, 130, 246, 0.4);
+  --sls-border-footer: rgba(59, 130, 246, 0.55);
+
+  /* Fonts */
+  --sls-font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sls-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --sls-font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+
+  /* Gradients & Shadows */
+  --sls-grad-btn: linear-gradient(135deg, #3b82f6 0%, #2563eb 52%, #1e3a8a 100%);
+  --sls-grad-active-tab: linear-gradient(135deg, #0b1020 0%, #1e3a8a 60%, #2563eb 100%);
+  --sls-grad-featured-badge: linear-gradient(135deg, #080b14 0%, #1e3a8a 55%, #3b82f6 100%);
+  --sls-grad-currency: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --sls-grad-navbar: linear-gradient(90deg, #060913 0%, #0a1022 55%, #111f42 100%);
+  --sls-grad-footer: linear-gradient(180deg, #060913 0%, #091022 65%, #0f1c3d 100%);
+  --sls-grad-cta: linear-gradient(135deg, #060913 0%, #11224d 45%, #1e3a8a 78%, #2563eb 100%);
+  --sls-shadow-btn: 0 6px 18px rgba(37, 99, 235, 0.42);
+  --sls-shadow-card: 0 8px 28px rgba(11, 18, 33, 0.06);
+  --sls-shadow-card-hover: 0 14px 36px rgba(37, 99, 235, 0.14);
+}

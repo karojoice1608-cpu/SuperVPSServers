@@ -1,0 +1,227 @@
+.sls-header-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: var(--sls-grad-navbar);
+  border-bottom: 1px solid var(--sls-border-navbar);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+}
+
+.sls-top-bar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.36rem 0;
+  font-size: 12px;
+  color: var(--sls-text-slate);
+}
+
+.sls-top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sls-top-bullets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.sls-top-bullet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #cbd5e1;
+}
+
+.sls-top-bullet svg {
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+.sls-top-sep {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.sls-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.sls-top-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #f8fafc;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.sls-top-phone:hover {
+  color: #60a5fa;
+}
+
+.sls-currency-group {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.sls-currency-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: var(--sls-font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sls-currency-btn.active {
+  background: var(--sls-grad-currency);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+}
+
+.sls-navbar {
+  padding: 0.65rem 0;
+}
+
+.sls-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.sls-brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.sls-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sls-grad-btn);
+  color: #ffffff;
+  border: 1px solid rgba(96, 165, 250, 0.55);
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.5);
+}
+
+.sls-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.sls-brand-name {
+  font-family: var(--sls-font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.sls-brand-accent {
+  color: #60a5fa;
+}
+
+.sls-brand-sub {
+  font-family: var(--sls-font-heading);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.3px;
+  color: #93c5fd;
+  margin-top: 2px;
+}
+
+.sls-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.sls-nav-link {
+  display: inline-block;
+  font-family: var(--sls-font-heading);
+  font-size: 14.4px;
+  font-weight: 500;
+  color: #e2e8f0;
+  padding: 0.45rem 0.75rem;
+  border-radius: 9999px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.sls-nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sls-nav-link.active {
+  color: var(--sls-nav-active);
+  font-weight: 600;
+}
+
+.sls-header-cta {
+  padding: 0.58rem 1.35rem;
+  font-size: 0.88rem;
+}
+
+.sls-mobile-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+
+.sls-mobile-drawer {
+  display: none;
+  padding: 0.75rem 0 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 992px) {
+  .sls-top-bullets {
+    display: none;
+  }
+  .sls-nav-links,
+  .sls-navbar-actions {
+    display: none;
+  }
+  .sls-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sls-mobile-drawer.open {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .sls-mobile-drawer .sls-nav-link {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+  }
+}

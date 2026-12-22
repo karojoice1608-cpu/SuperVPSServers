@@ -1,0 +1,106 @@
+.sls-form-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid var(--sls-border-crimson-soft);
+  border-radius: 20px;
+  padding: 2.75rem;
+  box-shadow: var(--sls-shadow-card);
+}
+
+.sls-form-head {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sls-form-head h2 {
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.sls-form-head p {
+  color: var(--sls-muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.sls-form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.15rem;
+}
+
+.sls-field label {
+  display: block;
+  font-family: var(--sls-font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sls-heading);
+  margin-bottom: 0.4rem;
+}
+
+.sls-input,
+.sls-textarea,
+.sls-select {
+  width: 100%;
+  background: var(--sls-input-bg);
+  border: 1px solid var(--sls-border-input);
+  border-radius: 6px;
+  padding: 0.72rem 0.95rem;
+  font-size: 0.94rem;
+  color: var(--sls-heading);
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.sls-input:focus,
+.sls-textarea:focus,
+.sls-select:focus {
+  border-color: var(--sls-primary-red);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+.sls-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.sls-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 1.25rem 0 1.65rem;
+  font-size: 0.88rem;
+  color: var(--sls-body);
+}
+
+.sls-consent-row input {
+  margin-top: 3px;
+  accent-color: var(--sls-primary-red);
+}
+
+.sls-form-submit-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.sls-form-success {
+  background: rgba(22, 163, 74, 0.1);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  color: #166534;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .sls-form-card {
+    padding: 1.75rem 1.25rem;
+  }
+  .sls-form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
