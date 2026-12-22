@@ -1,0 +1,891 @@
+@model HomeViewModel
+@using System.Globalization
+@using System.Text.Json
+@{
+    var topPlan = Model.VpsPlans.Last();
+    var topSaveInr = (topPlan.MonthlyInr - topPlan.YearlyMonthlyInr) * 12;
+    var topSaveUsd = (topPlan.MonthlyUsd - topPlan.YearlyMonthlyUsd) * 12;
+    var calcJson = JsonSerializer.Serialize(Model.CalculatorPlans, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+}
+
+<!-- 1. Hero Section -->
+<section class="sls-hero">
+    <div class="sls-container">
+        <div class="sls-hero-grid">
+            <div>
+                <div class="sls-hero-tag">
+                    @IconHelper.Svg("layers", 13)
+                    HIGH-PERFORMANCE KVM VPS HOSTING
+                </div>
+                <h1>
+                    Power Your Business with Enterprise-Grade
+                    <span class="sls-hero-accent-word">NVMe KVM VPS</span> Servers.
+                </h1>
+                <p class="sls-hero-sub">
+                    Experience uncompromising speed, isolated AMD EPYC hardware, and complete server
+                    control. Built for demanding web apps, SaaS platforms, Docker workloads, and
+                    businesses that need maximum reliability.
+                </p>
+
+                <div class="sls-hero-ctas">
+                    <a href="#vps-plans" class="btn-sls-red">
+                        @IconHelper.Svg("server", 17)
+                        View VPS Plans
+                    </a>
+                </div>
+
+                <div class="sls-hero-trust-grid">
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("check-circle-2", 16)
+                        <span>100% True KVM Virtualization</span>
+                    </div>
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("cpu", 16)
+                        <span>Zero RAM Overselling</span>
+                    </div>
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("server", 16)
+                        <span>HTML5 VNC &amp; Rescue Console</span>
+                    </div>
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("shield-check", 16)
+                        <span>99.99% Network &amp; Node SLA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sls-hero-frame">
+                <div class="sls-hero-visual">
+                    <img
+                        src="/images/vps-datacenter-server.jpg"
+                        alt="SuperVPSServers Enterprise KVM NVMe Data Center Cluster"
+                    />
+                    <div class="sls-hero-visual-overlay"></div>
+                    <div class="sls-hero-status-bar">
+                        <span class="sls-status-left">
+                            <span class="sls-pulse-dot"></span>
+                            <span>AMD EPYC NVMe KVM Cluster</span>
+                        </span>
+                        <span class="sls-status-sla">
+                            @IconHelper.Svg("shield-check", 14)
+                            <span>99.99% SLA</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="sls-stepper-panel">
+                    <div class="sls-stepper-header">
+                        <div class="sls-stepper-header-left">
+                            <span class="sls-stepper-pill">HOW IT WORKS</span>
+                            <span class="sls-stepper-title">Deploy Your VPS Server in Three Steps</span>
+                        </div>
+                        <span class="sls-stepper-tag">
+                            @IconHelper.Svg("cpu", 13)
+                            Zero RAM Overselling
+                        </span>
+                    </div>
+
+                    <div class="sls-stepper-grid">
+                        <a href="#vps-plans" class="sls-stepper-item">
+                            <span class="sls-stepper-num">1</span>
+                            <div>
+                                <h3>Pick VPS</h3>
+                                <p>Choose from KVM VPS plans or custom specs.</p>
+                            </div>
+                        </a>
+                        <a href="#calculator" class="sls-stepper-item">
+                            <span class="sls-stepper-num">2</span>
+                            <div>
+                                <h3>VPS Setup</h3>
+                                <p>NVMe RAID and KVM VPS deploy in 60s.</p>
+                            </div>
+                        </a>
+                        <a href="#get-started" class="sls-stepper-item">
+                            <span class="sls-stepper-num">3</span>
+                            <div>
+                                <h3>Move In</h3>
+                                <p>Full root &amp; VNC access with team help.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Architecture Section -->
+<section id="vps-capabilities" class="section-white">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">KVM VPS ARCHITECTURE</span>
+            <h2 class="section-title">Everything You Need in a Powerful KVM VPS Server</h2>
+            <p class="section-subtitle">
+                Engineered on enterprise AMD EPYC hypervisors, Gen4 NVMe RAID-10 storage, and
+                redundant 10 Gbps uplinks for consistent, predictable production performance.
+            </p>
+        </div>
+
+        <div class="sls-pill-tabs" role="tablist" aria-label="VPS Architecture Details">
+            <button type="button" role="tab" aria-selected="true" class="sls-pill-tab active">
+                Key Features &amp; Benefits
+            </button>
+        </div>
+
+        <div class="sls-card-grid-4">
+            @foreach (var item in Model.KeyFeatures)
+            {
+                <div class="sls-feature-card">
+                    <div class="sls-icon-box">
+                        @IconHelper.Svg(item.Icon)
+                    </div>
+                    <h4>@item.Title</h4>
+                    <p>@item.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 3. Pricing Section -->
+<section id="vps-plans" class="section-blush" data-pricing-section>
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">VPS SERVER LINEUP</span>
+            <h2 class="section-title">Pre-Configured Enterprise KVM VPS Servers</h2>
+            <p class="section-subtitle">
+                Transparent pricing with true KVM virtualization, Gen4 NVMe RAID-10 storage, and zero
+                hidden egress surprises.
+            </p>
+        </div>
+
+        <div class="sls-billing-wrap">
+            <div class="sls-billing-toggle" role="group" aria-label="Billing Cycle">
+                <button type="button" class="sls-billing-btn active" data-pricing-billing="monthly">
+                    Monthly
+                </button>
+                <button type="button" class="sls-billing-btn" data-pricing-billing="yearly">
+                    Yearly
+                    <span class="sls-save-pill">Save 17% (2 Months Free)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="sls-benefit-strip">
+            <div class="sls-benefit-card">
+                @IconHelper.Svg("gift", 18)
+                <span>Pay for 10 months, use for 12 (2 Months Free)</span>
+            </div>
+            <div class="sls-benefit-card">
+                @IconHelper.Svg("calendar-check-2", 18)
+                <span>
+                    Save up to <span data-money data-inr="@topSaveInr.ToString(CultureInfo.InvariantCulture)" data-usd="@topSaveUsd.ToString(CultureInfo.InvariantCulture)">₹@topSaveInr.ToString("N0", new CultureInfo("en-IN"))</span> on @topPlan.Name
+                </span>
+            </div>
+            <div class="sls-benefit-card">
+                @IconHelper.Svg("lock", 18)
+                <span>Lock in your price for a full year</span>
+            </div>
+        </div>
+
+        <div class="sls-pricing-grid">
+            @foreach (var plan in Model.VpsPlans)
+            {
+                var yearlyTotalInr = plan.YearlyMonthlyInr * 12;
+                var fullYearlyInr = plan.MonthlyInr * 12;
+                var savingsInr = fullYearlyInr - yearlyTotalInr;
+
+                var yearlyTotalUsd = plan.YearlyMonthlyUsd * 12;
+                var fullYearlyUsd = plan.MonthlyUsd * 12;
+                var savingsUsd = fullYearlyUsd - yearlyTotalUsd;
+
+                var specsBase = $"{plan.Name} ({plan.Specs.Cpu}, {plan.Specs.Ram}, {plan.Specs.Storage}, {plan.Specs.Bandwidth}, {plan.Specs.Ips}";
+                var initialSpecs = $"{specsBase}, Monthly)";
+                var initialHref = $"/Contact?service=VPS&specs={Uri.EscapeDataString(initialSpecs)}&price={plan.MonthlyInr.ToString(CultureInfo.InvariantCulture)}&currency=INR";
+
+                <div
+                    class="sls-pricing-card @(plan.Featured ? "featured" : "")"
+                    data-plan-card
+                    data-monthly-inr="@plan.MonthlyInr.ToString(CultureInfo.InvariantCulture)"
+                    data-yearly-inr="@plan.YearlyMonthlyInr.ToString(CultureInfo.InvariantCulture)"
+                    data-monthly-usd="@plan.MonthlyUsd.ToString(CultureInfo.InvariantCulture)"
+                    data-yearly-usd="@plan.YearlyMonthlyUsd.ToString(CultureInfo.InvariantCulture)"
+                    data-specs-base="@specsBase"
+                >
+                    @if (plan.Featured)
+                    {
+                        <div class="sls-featured-badge">MOST POPULAR</div>
+                    }
+
+                    <h3 class="sls-plan-name">@plan.Name</h3>
+                    <p class="sls-plan-tagline">@plan.Tagline</p>
+
+                    <div class="sls-plan-price-block">
+                        <div class="sls-plan-price-main">
+                            <span
+                                class="sls-plan-amount"
+                                data-plan-amount
+                                data-money
+                                data-inr="@plan.MonthlyInr.ToString(CultureInfo.InvariantCulture)"
+                                data-usd="@plan.MonthlyUsd.ToString(CultureInfo.InvariantCulture)"
+                            >₹@plan.MonthlyInr.ToString("N0", new CultureInfo("en-IN"))</span>
+                            <span class="sls-plan-period">/ month</span>
+                        </div>
+
+                        <div data-plan-note-monthly>
+                            <div class="sls-plan-yearly-note">
+                                Billed monthly &bull; Switch to Yearly for 17% off
+                            </div>
+                        </div>
+
+                        <div data-plan-note-yearly style="display: none;">
+                            <div class="sls-plan-yearly-note">
+                                Billed <span data-money data-inr="@yearlyTotalInr.ToString(CultureInfo.InvariantCulture)" data-usd="@yearlyTotalUsd.ToString(CultureInfo.InvariantCulture)">₹@yearlyTotalInr.ToString("N0", new CultureInfo("en-IN"))</span> / year
+                                <span class="sls-strike">(<span data-money data-inr="@fullYearlyInr.ToString(CultureInfo.InvariantCulture)" data-usd="@fullYearlyUsd.ToString(CultureInfo.InvariantCulture)">₹@fullYearlyInr.ToString("N0", new CultureInfo("en-IN"))</span>)</span>
+                            </div>
+                            <span class="sls-plan-savings-pill">
+                                Save <span data-money data-inr="@savingsInr.ToString(CultureInfo.InvariantCulture)" data-usd="@savingsUsd.ToString(CultureInfo.InvariantCulture)">₹@savingsInr.ToString("N0", new CultureInfo("en-IN"))</span> — 2 months free (17% off)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="sls-spec-grid">
+                        <div class="sls-spec-box">
+                            <span class="sls-spec-label">PROCESSOR</span>
+                            <span class="sls-spec-value">@plan.Specs.Cpu</span>
+                        </div>
+                        <div class="sls-spec-box">
+                            <span class="sls-spec-label">RAM</span>
+                            <span class="sls-spec-value">@plan.Specs.Ram</span>
+                        </div>
+                        <div class="sls-spec-box">
+                            <span class="sls-spec-label">STORAGE</span>
+                            <span class="sls-spec-value">@plan.Specs.Storage</span>
+                        </div>
+                        <div class="sls-spec-box">
+                            <span class="sls-spec-label">BANDWIDTH</span>
+                            <span class="sls-spec-value">@plan.Specs.Bandwidth</span>
+                        </div>
+                    </div>
+
+                    <ul class="sls-plan-checklist">
+                        @foreach (var item in plan.Checklist)
+                        {
+                            <li>
+                                @IconHelper.Svg("check", 16)
+                                <span>@item</span>
+                            </li>
+                        }
+                    </ul>
+
+                    <a
+                        href="@initialHref"
+                        data-plan-cta
+                        class="@(plan.Featured ? "btn-sls-red" : "btn-sls-outline")"
+                        style="width: 100%;"
+                    >
+                        Buy Now @IconHelper.Svg("arrow-right", 16)
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 4. Interactive Calculator Section -->
+<section id="calculator" class="section-white" data-calculator-section>
+    <script type="application/json" id="calculatorPlansData">@Html.Raw(calcJson)</script>
+    @{
+        var firstCalc = Model.CalculatorPlans[0];
+        var firstSpecsText = $"{firstCalc.Name} ({firstCalc.Cpu}, {firstCalc.Ram} RAM, {firstCalc.Storage} NVMe, {firstCalc.Bandwidth} Bandwidth, {firstCalc.Ips} IP, Monthly)";
+        var firstCalcHref = $"/Contact?service=VPS&specs={Uri.EscapeDataString(firstSpecsText)}&price={firstCalc.MonthlyInr.ToString(CultureInfo.InvariantCulture)}&currency=INR";
+    }
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">CUSTOM VPS CONFIGURATOR</span>
+            <h2 class="section-title">Interactive NVMe VPS Plan Calculator</h2>
+            <p class="section-subtitle">
+                Scale smoothly from NVMe 2 to NVMe 32 with dedicated CPU cores, memory, Gen4 NVMe
+                storage, high-volume bandwidth, and dedicated IPv4 access.
+            </p>
+        </div>
+
+        <div class="sls-billing-wrap">
+            <div class="sls-billing-toggle" role="group" aria-label="Calculator Billing Cycle">
+                <button type="button" class="sls-billing-btn active" data-calc-billing="monthly">
+                    Monthly Billing
+                </button>
+                <button type="button" class="sls-billing-btn" data-calc-billing="yearly">
+                    Yearly Billing
+                    <span class="sls-save-pill">Save 17% (2 Months Free)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="sls-calc-card">
+            <div class="sls-calc-grid">
+                <div class="sls-sliders-col">
+                    <div>
+                        <div class="sls-slider-top">
+                            <label for="calc-tier" class="sls-slider-label">Select NVMe VPS Tier</label>
+                            <span class="sls-slider-badge sls-badge-red" id="calcBadgeName">@firstCalc.Name</span>
+                        </div>
+
+                        <div class="sls-calc-tier-pills" style="margin-bottom: 1rem;">
+                            @for (var i = 0; i < Model.CalculatorPlans.Count; i++)
+                            {
+                                var cp = Model.CalculatorPlans[i];
+                                <button
+                                    type="button"
+                                    class="sls-calc-tier-pill @(i == 0 ? "active" : "")"
+                                    data-calc-tier-btn="@i"
+                                >
+                                    @cp.Name
+                                </button>
+                            }
+                        </div>
+
+                        <input
+                            id="calc-tier"
+                            type="range"
+                            min="0"
+                            max="@(Model.CalculatorPlans.Count - 1)"
+                            step="1"
+                            value="0"
+                            class="sls-range"
+                        />
+                        <div class="sls-slider-ticks">
+                            @foreach (var cp in Model.CalculatorPlans)
+                            {
+                                <span>@cp.Name</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="sls-calc-specs-matrix">
+                        <div class="sls-calc-spec-tile">
+                            <span class="sls-calc-spec-label">Plan Name</span>
+                            <span class="sls-calc-spec-val" id="calcSpecName">@firstCalc.Name</span>
+                        </div>
+                        <div class="sls-calc-spec-tile">
+                            <span class="sls-calc-spec-label">CPU</span>
+                            <span class="sls-calc-spec-val" id="calcSpecCpu">@firstCalc.Cpu</span>
+                        </div>
+                        <div class="sls-calc-spec-tile">
+                            <span class="sls-calc-spec-label">RAM</span>
+                            <span class="sls-calc-spec-val" id="calcSpecRam">@firstCalc.Ram</span>
+                        </div>
+                        <div class="sls-calc-spec-tile">
+                            <span class="sls-calc-spec-label">Storage</span>
+                            <span class="sls-calc-spec-val">
+                                <span id="calcSpecStorage">@firstCalc.Storage</span>
+                                <span class="sls-nvme-badge">NVMe</span>
+                            </span>
+                        </div>
+                        <div class="sls-calc-spec-tile">
+                            <span class="sls-calc-spec-label">Bandwidth</span>
+                            <span class="sls-calc-spec-val" id="calcSpecBandwidth">@firstCalc.Bandwidth</span>
+                        </div>
+                        <div class="sls-calc-spec-tile">
+                            <span class="sls-calc-spec-label">IP(s)</span>
+                            <span class="sls-calc-spec-val" id="calcSpecIps">@firstCalc.Ips Dedicated IP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sls-calc-summary">
+                    <span class="sls-calc-tag" id="calcSummaryTag">@firstCalc.Name &bull; KVM NVMe VPS</span>
+                    <span class="sls-calc-eyebrow">ESTIMATED INVESTMENT</span>
+                    <div class="sls-calc-price-row">
+                        <span class="sls-calc-price" id="calcPrice">₹@firstCalc.MonthlyInr.ToString("N0", new CultureInfo("en-IN"))</span>
+                        <span class="sls-calc-unit">/ month</span>
+                    </div>
+
+                    <div class="sls-calc-yearly-pill" id="calcYearlyPill" style="display: none;"></div>
+
+                    <p class="sls-calc-desc" id="calcSummaryDesc">
+                        @firstCalc.Cpu, @firstCalc.Ram RAM, @firstCalc.Storage NVMe storage,
+                        @firstCalc.Bandwidth transfer, and @firstCalc.Ips dedicated IP with full root
+                        SSH &amp; HTML5 VNC rescue console.
+                    </p>
+
+                    <a href="@firstCalcHref" id="calcCta" class="btn-sls-red" style="width: 100%;">
+                        Start with This Plan @IconHelper.Svg("arrow-right", 16)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Management & Migration Section -->
+<section class="section-blush" data-tabs-group="mgmt-mig">
+    <div class="sls-container">
+        <div class="sls-pill-tabs" role="tablist" aria-label="Management and Migration">
+            <button type="button" role="tab" aria-selected="true" class="sls-pill-tab active" data-tab-btn="management">
+                Server Management
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="sls-pill-tab" data-tab-btn="migration">
+                Server Migration
+            </button>
+        </div>
+
+        <div data-tab-panel="management">
+            <div class="section-header">
+                <span class="eyebrow-pill">MANAGEMENT LEVEL</span>
+                <h2 class="section-title">Choose Your Level of Management</h2>
+                <p class="section-subtitle">
+                    Keep complete root control yourself or let our 24×7 VPS systems engineers handle
+                    patching, security hardening, monitoring, and performance tuning.
+                </p>
+            </div>
+
+            <div class="sls-mgmt-grid">
+                <div class="sls-mgmt-card">
+                    <span class="sls-mgmt-badge">Self Managed</span>
+                    <h3>You Hold the Keys</h3>
+                    <p class="sls-mgmt-sub">
+                        Built for developers, DevOps teams, and sysadmins who prefer total command over
+                        their OS, kernel, and software stack.
+                    </p>
+                    <ul class="sls-mgmt-list">
+                        <li>@IconHelper.Svg("check-circle-2", 18)<span>Full SSH root access &amp; browser HTML5 VNC rescue console</span></li>
+                        <li>@IconHelper.Svg("check-circle-2", 18)<span>Instant OS reinstalls, custom ISO mounting &amp; live snapshots</span></li>
+                        <li>@IconHelper.Svg("check-circle-2", 18)<span>24×7 hardware node, hypervisor &amp; network uptime guarantee</span></li>
+                        <li>@IconHelper.Svg("check-circle-2", 18)<span>Unrestricted Docker, Kubernetes, NGINX &amp; custom firewall setup</span></li>
+                    </ul>
+                    <a href="#vps-plans" class="btn-sls-dark" style="width: 100%;">Choose a Plan</a>
+                </div>
+
+                <div class="sls-mgmt-card highlighted">
+                    <span class="sls-mgmt-badge">Fully Managed</span>
+                    <h3>Hands-Off Server Care</h3>
+                    <p class="sls-mgmt-sub">
+                        Our certified VPS administrators proactively monitor, patch, secure, and
+                        optimize your VPS around the clock.
+                    </p>
+                    <ul class="sls-mgmt-list">
+                        <li>@IconHelper.Svg("check-circle-2", 18)<span>24×7×365 proactive service monitoring &amp; instant incident response</span></li>
+                        <li>@IconHelper.Svg("check-circle-2", 18)<span>Kernel patching, CSF/firewall hardening &amp; malware scanning</span></li>
+                        <li>@IconHelper.Svg("check-circle-2", 18)<span>cPanel, Plesk, DirectAdmin, NGINX, PHP-FPM &amp; MySQL tuning</span></li>
+                        <li>@IconHelper.Svg("check-circle-2", 18)<span>Automated off-node backup verification &amp; disaster recovery drills</span></li>
+                    </ul>
+                    <a href="/ServerManagement" class="btn-sls-red" style="width: 100%;">
+                        Explore Server Management Services @IconHelper.Svg("arrow-right", 16)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div data-tab-panel="migration" style="display: none;">
+            <div class="sls-mig-split">
+                <div>
+                    <span class="eyebrow-pill">24×7×365 HELP</span>
+                    <h2 class="section-title" style="text-align: left;">Support Server Migration</h2>
+                    <p class="section-subtitle" style="text-align: left; margin: 0;">
+                        Moving from shared hosting, another VPS provider, or a legacy cloud instance? Our
+                        migration engineers transfer your sites, databases, Docker containers, and mail
+                        boxes with zero downtime.
+                    </p>
+
+                    <div class="sls-contact-tiles">
+                        <a href="tel:+917401666633" class="sls-contact-tile">
+                            <span class="sls-tile-icon">@IconHelper.Svg("phone", 18)</span>
+                            <div>
+                                <span class="sls-tile-label">Direct Phone Support</span>
+                                <span class="sls-tile-value">+91 74016 66633</span>
+                            </div>
+                        </a>
+
+                        <a href="https://support.celexsa.com/" target="_blank" rel="noreferrer" class="sls-contact-tile">
+                            <span class="sls-tile-icon">@IconHelper.Svg("headphones", 18)</span>
+                            <div>
+                                <span class="sls-tile-label">24×7 Ticket Help</span>
+                                <span class="sls-tile-value">Please Raise a Ticket</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="sls-mig-callout">
+                        <h4>Zero-Downtime Assisted Transfer Included</h4>
+                        <p>
+                            We verify DNS TTLs, sync live databases, and test every application URL on your
+                            new KVM VPS before cutting over production traffic.
+                        </p>
+                        <a href="/ServerMigration" class="btn-sls-red">
+                            View Migration Services &amp; Request Move @IconHelper.Svg("arrow-right", 16)
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sls-process-card">
+                    <div style="border-radius: 12px; overflow: hidden; height: 155px; margin-bottom: 1.25rem; border: 1px solid var(--sls-border-crimson-soft);">
+                        <img
+                            src="/images/vps-migration-hero.jpg"
+                            alt="Zero-Downtime VPS Cluster Migration"
+                            style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                        />
+                    </div>
+                    <h3>How Our Migration Process Works</h3>
+                    <div class="sls-process-steps">
+                        <div class="sls-process-step">
+                            <span class="sls-process-num">1</span>
+                            <div>
+                                <h4>Discovery &amp; Plan</h4>
+                                <p>We audit your current control panel, databases, SSL certs, cron jobs, and stack dependencies.</p>
+                            </div>
+                        </div>
+                        <div class="sls-process-step">
+                            <span class="sls-process-num">2</span>
+                            <div>
+                                <h4>Copy Data Across</h4>
+                                <p>Encrypted rsync &amp; incremental database snapshots transfer files without interrupting live users.</p>
+                            </div>
+                        </div>
+                        <div class="sls-process-step">
+                            <span class="sls-process-num">3</span>
+                            <div>
+                                <h4>Test Pages &amp; Services</h4>
+                                <p>We validate web apps, PHP/Node versions, ports, and SSL bindings using hosts preview before DNS switch.</p>
+                            </div>
+                        </div>
+                        <div class="sls-process-step">
+                            <span class="sls-process-num">4</span>
+                            <div>
+                                <h4>Switch &amp; Support</h4>
+                                <p>Final delta sync + seamless DNS cutover backed by 24×7 post-migration engineering checks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. Capabilities Tabs Section -->
+<section class="section-white" data-tabs-group="capabilities">
+    <div class="sls-container">
+        <div class="sls-cap-tabs-wrap">
+            <div class="sls-cap-tabs" role="tablist" aria-label="Security, Inclusions and Use Cases">
+                <button type="button" role="tab" aria-selected="true" class="sls-cap-tab active" data-tab-btn="security">
+                    @IconHelper.Svg("shield-check", 16)
+                    Security &amp; Reliability
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="sls-cap-tab" data-tab-btn="included">
+                    @IconHelper.Svg("box", 16)
+                    What Is Included
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="sls-cap-tab" data-tab-btn="who">
+                    @IconHelper.Svg("users", 16)
+                    Who It Is For
+                </button>
+            </div>
+        </div>
+
+        <div data-tab-panel="security">
+            <div class="sls-sec-split">
+                <div>
+                    <span class="eyebrow-pill" style="margin-bottom: 0.85rem;">SECURITY &amp; RELIABILITY</span>
+                    <h2 class="sls-sec-title">Security &amp; Reliability</h2>
+                    <p class="sls-sec-desc">
+                        Enterprise infrastructure safeguards engineered to protect your KVM VPS instances
+                        and keep mission-critical workloads online around the clock.
+                    </p>
+
+                    <div class="sls-sec-points">
+                        @foreach (var item in Model.SecurityReliability)
+                        {
+                            <div class="sls-sec-point">
+                                <div class="sls-sec-point-icon">
+                                    @IconHelper.Svg(item.Icon, 19)
+                                </div>
+                                <div>
+                                    <h4>@item.Title</h4>
+                                    <p>@item.Description</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="sls-glance-card">
+                    <div class="sls-glance-head">
+                        <div>
+                            <span class="sls-glance-eyebrow">PLATFORM ARCHITECTURE</span>
+                            <h3 class="sls-glance-title">KVM VPS at a Glance</h3>
+                        </div>
+                        <span class="sls-glance-badge" aria-hidden="true">
+                            @IconHelper.Svg("shield-check", 20)
+                        </span>
+                    </div>
+
+                    <div class="sls-glance-grid">
+                        @foreach (var spec in Model.GlanceSpecs)
+                        {
+                            <div class="sls-glance-tile">
+                                <strong>@spec.Label</strong>
+                                <span>@spec.Value</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div data-tab-panel="included" style="display: none;">
+            <div class="sls-inc-grid">
+                @foreach (var item in Model.WhatsIncluded)
+                {
+                    <div class="sls-inc-pill">
+                        <span class="sls-inc-check" aria-hidden="true">
+                            @IconHelper.Svg("check", 14, strokeWidth: 2.75)
+                        </span>
+                        <span>@item.Title</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div data-tab-panel="who" style="display: none;">
+            <div class="sls-card-grid-3">
+                @foreach (var item in Model.WhoIsItFor)
+                {
+                    <div class="sls-feature-card">
+                        <div class="sls-icon-box">
+                            @IconHelper.Svg(item.Icon)
+                        </div>
+                        <h4>@item.Title</h4>
+                        <p>@item.Description</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. Comparison Section -->
+<section class="section-blush">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">ARCHITECTURE COMPARISON</span>
+            <h2 class="section-title">KVM VPS vs. Dedicated Server vs. Cloud Server</h2>
+            <p class="section-subtitle">
+                Compare virtualization isolation, storage architecture, scalability, and cost efficiency
+                across our Super Suite server tiers.
+            </p>
+        </div>
+
+        <div class="sls-table-wrap">
+            <table class="sls-comp-table">
+                <thead>
+                    <tr>
+                        <th style="width: 22%;">Feature</th>
+                        <th class="col-vps">KVM VPS (Recommended)</th>
+                        <th>Dedicated Server</th>
+                        <th>Cloud Server</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.ComparisonRows)
+                    {
+                        <tr>
+                            <td class="col-feature">@row.Feature</td>
+                            <td class="col-vps">@row.Vps</td>
+                            <td>@row.Dedicated</td>
+                            <td>@row.Cloud</td>
+                        </tr>
+                    }
+                    <tr class="sls-comp-action-row">
+                        <td class="col-feature">Action</td>
+                        <td class="col-vps">
+                            <a href="#vps-plans" class="btn-sls-red" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">Choose VPS Plan</a>
+                        </td>
+                        <td>
+                            <a href="#get-started" class="btn-sls-outline" style="padding: 0.55rem 1.15rem; font-size: 0.85rem;">Inquire for Dedicated</a>
+                        </td>
+                        <td>
+                            <a href="#get-started" class="btn-sls-outline" style="padding: 0.55rem 1.15rem; font-size: 0.85rem;">Inquire for Cloud</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 8. FAQ Section -->
+<partial name="_FaqSection" model='new FaqSectionViewModel { Items = Model.Faqs, IdPrefix = "home-faq" }' />
+
+<!-- 9. CTA Banner -->
+<partial name="_CtaBanner" model="new CtaBannerViewModel()" />
+
+<!-- 10. Get Started Form Section -->
+<section id="get-started" class="section-blush">
+    <div class="sls-container">
+        <div class="sls-form-card">
+            <div class="sls-form-head">
+                <span class="eyebrow-pill">DIRECT SETUP</span>
+                <h2>Get started</h2>
+                <p>Fields marked with * are required. Our VPS engineering team responds within minutes.</p>
+            </div>
+
+            @if (TempData["HomeInquirySuccessName"] is string successName)
+            {
+                <div class="sls-form-success">
+                    <div style="margin-bottom: 0.5rem;">@IconHelper.Svg("check-circle-2", 28)</div>
+                    <div>
+                        Thank you, @successName! Your KVM VPS request has been received. A provisioning engineer
+                        will reach out to @TempData["HomeInquirySuccessEmail"] shortly.
+                    </div>
+                    <a href="/#get-started" class="btn-sls-outline" style="margin-top: 1rem;">
+                        Send Another Inquiry
+                    </a>
+                </div>
+            }
+            else
+            {
+                <form asp-controller="Home" asp-action="SubmitInquiry" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" style="color: #dc2626; margin-bottom: 1rem; font-size: 0.9rem;"></div>
+                    <div class="sls-form-grid-2">
+                        <div class="sls-field">
+                            <label for="gs-name">Full Name *</label>
+                            <input id="gs-name" name="Name" type="text" required class="sls-input" placeholder="John Doe" value="@Model.Inquiry.Name" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="gs-email">Email *</label>
+                            <input id="gs-email" name="Email" type="email" required class="sls-input" placeholder="john@company.com" value="@Model.Inquiry.Email" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="gs-phone">Phone Number *</label>
+                            <input id="gs-phone" name="Phone" type="tel" required class="sls-input" placeholder="+91 98765 43210" value="@Model.Inquiry.Phone" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="gs-company">Company Name</label>
+                            <input id="gs-company" name="Company" type="text" class="sls-input" placeholder="Acme Cloud Pvt Ltd" value="@Model.Inquiry.Company" />
+                        </div>
+                    </div>
+
+                    <div class="sls-field">
+                        <label for="gs-message">Message</label>
+                        <textarea id="gs-message" name="Message" class="sls-textarea" placeholder="Tell us your preferred OS image, vCPU/RAM/NVMe specs, or migration requirements...">@Model.Inquiry.Message</textarea>
+                    </div>
+
+                    <label class="sls-consent-row">
+                        <input type="checkbox" name="Consent" value="true" @(Model.Inquiry.Consent ? "checked" : "") />
+                        <span>
+                            I would like to be contacted about my enquiry and receive VPS provisioning
+                            guidance from SuperVPSServers.com.
+                        </span>
+                    </label>
+
+                    <div class="sls-form-submit-wrap">
+                        <button type="submit" class="btn-sls-red" style="padding: 0.95rem 2.5rem;">
+                            Get started @IconHelper.Svg("arrow-right", 17)
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- 11. Clients Section -->
+<section class="sls-clients-section" aria-label="Our Clients">
+    <div class="sls-container">
+        <div class="section-header" style="margin-bottom: 2.5rem;">
+            <span class="eyebrow-pill">TRUSTED WORLDWIDE</span>
+            <h2 class="section-title">International &amp; Indian Clients</h2>
+            <p class="section-subtitle">
+                Powering enterprise infrastructure, manufacturing leaders, public institutions, and
+                fast-growing organizations globally and across India.
+            </p>
+        </div>
+
+        <!-- International Clients Strip -->
+        <div class="sls-clients-group">
+            <div class="sls-clients-band">
+                <div class="sls-clients-label-row">
+                    <h3 class="sls-clients-label">International Clients</h3>
+                </div>
+                <div class="sls-marquee-viewport">
+                    <div class="sls-marquee-track">
+                        @for (var pass = 0; pass < 2; pass++)
+                        {
+                            foreach (var client in Model.InternationalClients)
+                            {
+                                <div
+                                    class="sls-client-card @(client.DarkCard ? "sls-client-card--dark" : "")"
+                                    title="@client.Name"
+                                    aria-hidden="@(pass == 1 ? "true" : "false")"
+                                >
+                                    @if (client.Id == "microsoft")
+                                    {
+                                        <svg viewBox="0 0 180 64" class="sls-client-svg" role="img" aria-label="Microsoft">
+                                            <rect x="20" y="14" width="16" height="16" fill="#F25022" />
+                                            <rect x="38" y="14" width="16" height="16" fill="#7FBA00" />
+                                            <rect x="20" y="32" width="16" height="16" fill="#00A4EF" />
+                                            <rect x="38" y="32" width="16" height="16" fill="#FFB900" />
+                                            <text x="64" y="38" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="600" fill="#5E5E5E">Microsoft</text>
+                                        </svg>
+                                    }
+                                    else if (client.Id == "vtn-vcash")
+                                    {
+                                        <div class="sls-client-stacked" aria-label="VTN VCASH">
+                                            <img src="/images/clients/vtn.png" alt="VTN" class="sls-client-img sls-client-img--stacked" loading="lazy" />
+                                            <img src="/images/clients/vcash.png" alt="VCASH" class="sls-client-img sls-client-img--stacked" loading="lazy" />
+                                        </div>
+                                    }
+                                    else if (!string.IsNullOrEmpty(client.ImagePath))
+                                    {
+                                        <img src="@client.ImagePath" alt="@client.ImageAlt" class="sls-client-img" loading="lazy" />
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indian Clients Strip -->
+        <div class="sls-clients-group">
+            <div class="sls-clients-band sls-clients-band--dark">
+                <div class="sls-clients-label-row">
+                    <h3 class="sls-clients-label">Indian Clients</h3>
+                </div>
+                <div class="sls-marquee-viewport">
+                    <div class="sls-marquee-track sls-marquee-track--reverse">
+                        @for (var pass = 0; pass < 2; pass++)
+                        {
+                            foreach (var client in Model.IndianClients)
+                            {
+                                <div
+                                    class="sls-client-card @(client.DarkCard ? "sls-client-card--dark" : "")"
+                                    title="@client.Name"
+                                    aria-hidden="@(pass == 1 ? "true" : "false")"
+                                >
+                                    @if (client.Id == "tnpcb")
+                                    {
+                                        <svg viewBox="0 0 180 72" class="sls-client-svg" role="img" aria-label="TNPCB Tamil Nadu Pollution Control Board">
+                                            <circle cx="34" cy="34" r="16" fill="none" stroke="#1E40AF" stroke-width="2.5" />
+                                            <ellipse cx="34" cy="34" rx="7" ry="16" fill="none" stroke="#1E40AF" stroke-width="1.6" />
+                                            <line x1="18" y1="34" x2="50" y2="34" stroke="#1E40AF" stroke-width="1.6" />
+                                            <text x="58" y="35" font-family="Poppins, Arial, sans-serif" font-size="20" font-weight="800" fill="#1E3A8A">TNPCB</text>
+                                            <text x="58" y="49" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#334155">Tamil Nadu Pollution Control Board</text>
+                                        </svg>
+                                    }
+                                    else if (!string.IsNullOrEmpty(client.ImagePath))
+                                    {
+                                        <img src="@client.ImagePath" alt="@client.ImageAlt" class="sls-client-img" loading="lazy" />
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

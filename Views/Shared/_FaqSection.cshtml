@@ -1,0 +1,72 @@
+@model FaqSectionViewModel
+@{
+    var categories = new List<string> { "All FAQs" };
+    categories.AddRange(Model.Items.Select(i => i.Category).Distinct());
+    var firstId = Model.Items.FirstOrDefault()?.Id ?? "";
+}
+<section class="section-white" data-faq-section="@Model.IdPrefix">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">@Model.Eyebrow</span>
+            <h2 class="section-title">@Model.Title</h2>
+            <p class="section-subtitle">@Model.Subtitle</p>
+        </div>
+
+        <div class="sls-faq-controls">
+            <div class="sls-faq-search-wrap">
+                @IconHelper.Svg("search", 18, "sls-faq-search-icon")
+                <input
+                    type="text"
+                    class="sls-faq-search"
+                    data-faq-search
+                    placeholder="Search VPS FAQs (e.g., KVM, VNC, snapshots, NVMe, DDoS, scaling)..."
+                />
+            </div>
+
+            <div class="sls-pill-tabs" style="margin-bottom: 0;">
+                @for (var i = 0; i < categories.Count; i++)
+                {
+                    var cat = categories[i];
+                    <button
+                        type="button"
+                        class="sls-pill-tab @(i == 0 ? "active" : "")"
+                        style="padding: 0.52rem 1.15rem; font-size: 0.85rem;"
+                        data-faq-category="@cat"
+                    >
+                        @cat
+                    </button>
+                }
+            </div>
+        </div>
+
+        <div class="sls-faq-accordion" data-faq-list>
+            @foreach (var faq in Model.Items)
+            {
+                var isOpen = faq.Id == firstId;
+                <div
+                    class="sls-faq-item @(isOpen ? "open" : "")"
+                    data-faq-item
+                    data-category="@faq.Category"
+                    data-search-text="@($"{faq.Question} {faq.Answer} {faq.Category}".ToLowerInvariant())"
+                >
+                    <button
+                        type="button"
+                        class="sls-faq-btn"
+                        data-faq-toggle
+                        aria-expanded="@(isOpen ? "true" : "false")"
+                    >
+                        <span>@faq.Question</span>
+                        @IconHelper.Svg("chevron-down", 19, "sls-faq-chevron")
+                    </button>
+                    <div class="sls-faq-body" style="@(isOpen ? "" : "display: none;")">@faq.Answer</div>
+                </div>
+            }
+            <div
+                data-faq-empty
+                style="display: none; text-align: center; padding: 2rem; background: var(--sls-soft-grey); border-radius: 12px;"
+            >
+                No matching FAQs found. Try another keyword or contact our 24×7 team below.
+            </div>
+        </div>
+    </div>
+</section>

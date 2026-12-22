@@ -1,0 +1,536 @@
+@model ServerMigrationViewModel
+
+<!-- Section 1: Hero Banner -->
+<section class="sls-hero" style="padding: 4rem 0;">
+    <div class="sls-container">
+        <div class="sls-hero-grid">
+            <div>
+                <div class="sls-hero-tag">ZERO-DOWNTIME MIGRATION SERVICES</div>
+                <h1>
+                    Zero-Downtime KVM VPS
+                    <span class="sls-hero-accent-word">Server Migration</span> Services
+                </h1>
+                <p class="sls-hero-sub">
+                    Move your websites, databases, Docker containers, and email workloads to
+                    SuperVPSServers.com without broken links, lost transactions, or DNS headaches.
+                </p>
+                <div class="sls-hero-ctas">
+                    <a href="#migration-form" class="btn-sls-red">
+                        @IconHelper.Svg("log-in", 17)
+                        Request Migration
+                    </a>
+                </div>
+
+                <div class="sls-hero-trust-grid">
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("shield-check", 16)
+                        <span>100% Zero-Downtime Guarantee</span>
+                    </div>
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("eye", 16)
+                        <span>Live Staging Verification Before DNS Switch</span>
+                    </div>
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("mail-check", 16)
+                        <span>Zero Lost Mail &amp; Full IMAP Sync</span>
+                    </div>
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("gift", 16)
+                        <span>Free With All 12-Month Server Plans</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sls-subhero-visual">
+                <div class="sls-subhero-img-wrap">
+                    <img
+                        src="/images/vps-migration-hero.jpg"
+                        alt="Zero-Downtime Cloud VPS Cluster Fiber Migration"
+                    />
+                    <div class="sls-hero-visual-overlay"></div>
+                    <div class="sls-hero-status-bar">
+                        <span class="sls-status-left">
+                            <span class="sls-pulse-dot"></span>
+                            <span>Encrypted Live Delta VPS Sync</span>
+                        </span>
+                        <span class="sls-status-sla">
+                            @IconHelper.Svg("shield-check", 14)
+                            <span>100% Data Safe</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="sls-subhero-caption">
+                    <span>cPanel, Plesk, Docker, MySQL &amp; PostgreSQL Transfers</span>
+                    <span class="font-mono" style="color: #93c5fd; font-weight: 600;">
+                        100% Checksum Verified
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Risk-Free Transition -->
+<section id="why-risk-free" class="section-white">
+    <div class="sls-container">
+        <div class="sls-mig-split" style="align-items: center;">
+            <div>
+                <span class="eyebrow-pill">RISK-FREE TRANSITION</span>
+                <h2 class="section-title" style="text-align: left;">
+                    Why Moving a VPS Feels Risky, and How We Make It Safe
+                </h2>
+                <p class="section-subtitle" style="text-align: left; margin: 0 0 1rem;">
+                    Moving a live production server is often feared because a mistake can mean corrupted
+                    databases, dropped customer transactions, missing emails, or a broken website at the
+                    worst possible moment.
+                </p>
+                <p style="color: var(--sls-body); margin-bottom: 1.75rem;">
+                    At SuperVPSServers.com, we eliminate uncertainty through proven engineering
+                    runbooks. We make read-only copies without touching your live production traffic,
+                    thoroughly test your application on our isolated staging nodes, and perform the
+                    final DNS cutover only after your explicit sign-off.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                    <a href="#migration-process" class="btn-sls-red">
+                        See How Our Process Works @IconHelper.Svg("arrow-right", 16)
+                    </a>
+                    <a href="#migration-form" class="btn-sls-outline">Get Custom Quote</a>
+                </div>
+            </div>
+
+            <div class="sls-card-grid-2">
+                @foreach (var card in Model.FearCards)
+                {
+                    <div class="sls-feature-card">
+                        <div class="sls-icon-box">@IconHelper.Svg(card.Icon)</div>
+                        <h4>@card.Title</h4>
+                        <p>@card.Description</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: What We Can Migrate -->
+<section id="what-we-migrate" class="section-blush">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">SUPPORTED WORKLOADS</span>
+            <h2 class="section-title">What We Can Migrate to SuperVPSServers</h2>
+            <p class="section-subtitle">
+                Our VPS engineers handle full-stack migrations across all web technologies,
+                databases, control panels, and cloud providers.
+            </p>
+        </div>
+        <div class="sls-card-grid-3">
+            @foreach (var item in Model.SupportedWorkloads)
+            {
+                <div class="sls-feature-card">
+                    <div class="sls-icon-box">@IconHelper.Svg(item.Icon)</div>
+                    <h4>@item.Title</h4>
+                    <p>@item.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Migration Types We Handle -->
+<section id="migration-types" class="section-white">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">VERSATILE EXPERTISE</span>
+            <h2 class="section-title">Proven Migration Runbooks for Every Scenario</h2>
+            <p class="section-subtitle">
+                Whether you need a quick panel-to-panel sync or a full multi-tier infrastructure
+                upgrade, we follow tested engineering runbooks.
+            </p>
+        </div>
+        <div class="sls-card-grid-4">
+            @foreach (var item in Model.Runbooks)
+            {
+                <div class="sls-mgmt-card">
+                    <span
+                        class="sls-mgmt-badge"
+                        style="@(item.DarkBadge
+                            ? "background: #0b1221; color: #ffffff;"
+                            : "background: var(--sls-red-light); color: var(--sls-red-hover); border: 1px solid var(--sls-red-border);")"
+                    >
+                        @item.Badge
+                    </span>
+                    <h4 style="font-size: 1.15rem; margin-bottom: 0.6rem;">@item.Title</h4>
+                    <p style="font-size: 0.92rem; margin: 0;">@item.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Section 5: 6-Stage Process -->
+<section id="migration-process" class="section-blush">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">STEP-BY-STEP EXECUTION</span>
+            <h2 class="section-title">How Our Zero-Downtime Migration Process Works</h2>
+            <p class="section-subtitle">
+                Six disciplined steps to ensure total data fidelity, complete verification, and
+                uninterrupted online operations.
+            </p>
+        </div>
+        <div class="sls-card-grid-3">
+            @foreach (var step in Model.Steps)
+            {
+                <div class="sls-step-card">
+                    <span class="sls-step-num-lg">@step.Num</span>
+                    <h4>@step.Title</h4>
+                    <p>@step.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Section 6: Promises & Needs -->
+<section id="migration-needs-promises" class="section-white">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">GUARANTEED COMMITMENTS</span>
+            <h2 class="section-title">Our Migration Promises to You</h2>
+            <p class="section-subtitle">
+                Your online business depends on continuous availability. We treat every migration with
+                absolute care and explicit guarantees.
+            </p>
+        </div>
+
+        <div class="sls-mgmt-grid">
+            <div class="sls-mgmt-card">
+                <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.35rem;">
+                    @IconHelper.Svg("shield-check", 22, style: "color: var(--sls-primary-red);")
+                    <h3 style="margin: 0;">What We Promise</h3>
+                </div>
+                <div class="sls-process-steps">
+                    <div class="sls-process-step">
+                        @IconHelper.Svg("check-circle-2", 20, style: "color: #16a34a; flex-shrink: 0; margin-top: 2px;")
+                        <div>
+                            <h4>Zero Scheduled Downtime</h4>
+                            <p>Your old server serves live traffic continuously until the new VPS is 100% verified and DNS propagates.</p>
+                        </div>
+                    </div>
+                    <div class="sls-process-step">
+                        @IconHelper.Svg("check-circle-2", 20, style: "color: #16a34a; flex-shrink: 0; margin-top: 2px;")
+                        <div>
+                            <h4>Zero Lost Data Guarantee</h4>
+                            <p>Every database record, image, mail message, and file is cross-checked with MD5 checksums before DNS cutover.</p>
+                        </div>
+                    </div>
+                    <div class="sls-process-step">
+                        @IconHelper.Svg("check-circle-2", 20, style: "color: #16a34a; flex-shrink: 0; margin-top: 2px;")
+                        <div>
+                            <h4>Non-Destructive Read-Only Access</h4>
+                            <p>We never modify or delete data on your existing server. Your source system remains untouched as a safe rollback.</p>
+                        </div>
+                    </div>
+                    <div class="sls-process-step">
+                        @IconHelper.Svg("check-circle-2", 20, style: "color: #16a34a; flex-shrink: 0; margin-top: 2px;")
+                        <div>
+                            <h4>Senior VPS Sysadmin Assigned</h4>
+                            <p>A dedicated named engineer manages your entire migration end-to-end with direct WhatsApp communication.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sls-process-card">
+                <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.35rem;">
+                    @IconHelper.Svg("key-round", 22, style: "color: var(--sls-primary-red);")
+                    <h3 style="margin: 0;">What We Need From You</h3>
+                </div>
+                <div class="sls-process-steps">
+                    <div class="sls-process-step">
+                        <span class="sls-process-num">1</span>
+                        <div>
+                            <h4>Current Server Credentials</h4>
+                            <p>SSH root access, cPanel/Plesk login, or cloud provider panel access for data extraction.</p>
+                        </div>
+                    </div>
+                    <div class="sls-process-step">
+                        <span class="sls-process-num">2</span>
+                        <div>
+                            <h4>DNS Management Access</h4>
+                            <p>Access to your domain registrar (Cloudflare, GoDaddy, Namecheap) to adjust TTLs and point DNS records.</p>
+                        </div>
+                    </div>
+                    <div class="sls-process-step">
+                        <span class="sls-process-num">3</span>
+                        <div>
+                            <h4>List of Special Applications / Crons</h4>
+                            <p>Details on any custom background daemons, worker queues, external API webhooks, or IP whitelists.</p>
+                        </div>
+                    </div>
+                    <div class="sls-process-step">
+                        <span class="sls-process-num">4</span>
+                        <div>
+                            <h4>Preferred Cutover Window</h4>
+                            <p>Let us know if you prefer evening hours, weekends, or specific low-traffic times for the final DNS switch.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 7: Quote-Based Pricing Tabs -->
+<section id="migration-pricing" class="section-blush" data-tabs-group="mig-quote">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">QUOTE-BASED PRICING</span>
+            <h2 class="section-title">Your Migration, Quoted to Your Exact Scope</h2>
+            <p class="section-subtitle">
+                Every server deployment is unique. Fill out our simple scope form and our senior
+                engineers will deliver a fixed, transparent quote within 2 hours.
+            </p>
+        </div>
+
+        <div class="sls-quote-card">
+            <div class="sls-pill-tabs" role="tablist" aria-label="Migration Pricing Details">
+                <button type="button" role="tab" aria-selected="true" class="sls-pill-tab active" data-tab-btn="calc">
+                    @IconHelper.Svg("calculator", 16)
+                    How It's Calculated
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="sls-pill-tab" data-tab-btn="scopes">
+                    @IconHelper.Svg("layers", 16)
+                    Typical Scopes
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="sls-pill-tab" data-tab-btn="included">
+                    @IconHelper.Svg("shield-check", 16)
+                    What's Included Free
+                </button>
+            </div>
+
+            <div data-tab-panel="calc">
+                <div class="sls-mgmt-grid" style="align-items: center;">
+                    <div>
+                        <h3 style="font-size: 1.4rem; margin-bottom: 0.75rem;">Free with Any 12-Month Plan</h3>
+                        <p style="color: var(--sls-body);">
+                            When you deploy any SuperVPSServers.com KVM VPS or Cloud Server on an annual
+                            billing commitment, our team provides <strong>100% Free Migration</strong> for
+                            your primary infrastructure (up to 30 cPanel accounts or 1 large custom
+                            application).
+                        </p>
+                        <div class="sls-quote-callout">
+                            <strong>Standalone Migrations:</strong> For monthly plans or third-party server
+                            moves, migrations start at a transparent one-time rate of
+                            <strong style="color: var(--sls-red-hover);" data-money data-inr="1999" data-usd="24">₹1,999</strong>
+                            per VPS.
+                        </div>
+                    </div>
+
+                    <div style="padding: 1.5rem; border-radius: 14px; background: var(--sls-soft-grey); border: 1px solid var(--sls-border-crimson-soft);">
+                        <h4 style="font-size: 1.05rem; margin-bottom: 0.85rem;">Quote Determinants:</h4>
+                        <ul class="sls-mgmt-list" style="margin-bottom: 0;">
+                            <li>@IconHelper.Svg("check", 17)<span>Total data size (GB / TB to transfer)</span></li>
+                            <li>@IconHelper.Svg("check", 17)<span>Database size and complexity (MySQL / Postgres / Redis)</span></li>
+                            <li>@IconHelper.Svg("check", 17)<span>Source control panel (cPanel vs bare LEMP/LAMP terminal)</span></li>
+                            <li>@IconHelper.Svg("check", 17)<span>Number of active mailboxes and email volume</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div data-tab-panel="scopes" style="display: none;">
+                <div class="sls-card-grid-3">
+                    <div class="sls-scope-card">
+                        <span class="sls-mgmt-badge" style="margin-bottom: 0.25rem;">Scope A</span>
+                        <h5>Standard Web Server</h5>
+                        <p>Up to 10 WordPress / PHP sites or 1 standard cPanel account (&lt; 50 GB data). Completed in under 4 hours.</p>
+                        <strong style="color: var(--sls-primary-red);">Free on Annual Plans</strong>
+                    </div>
+                    <div class="sls-scope-card">
+                        <span class="sls-mgmt-badge" style="margin-bottom: 0.25rem; background: var(--sls-red-light); color: var(--sls-red-hover); border: 1px solid var(--sls-red-border);">Scope B</span>
+                        <h5>E-Commerce &amp; Large DB</h5>
+                        <p>WooCommerce, Magento, or custom app with 50–250 GB data, active transactions, and multi-GB MySQL database.</p>
+                        <strong style="color: var(--sls-primary-red);">Free on Annual VPS Plans</strong>
+                    </div>
+                    <div class="sls-scope-card">
+                        <span class="sls-mgmt-badge" style="margin-bottom: 0.25rem; background: #0b1221; color: #ffffff;">Scope C</span>
+                        <h5>Enterprise Multi-Node Cluster</h5>
+                        <p>Multiple VPS nodes, separate database replicas, Redis caching, 500+ GB data, and custom CI/CD pipelines.</p>
+                        <strong style="color: var(--sls-primary-red);">Custom Cluster Quote</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div data-tab-panel="included" style="display: none;">
+                <div class="sls-card-grid-2">
+                    <div class="sls-process-step" style="border-bottom: none; padding-bottom: 0;">
+                        @IconHelper.Svg("check-circle-2", 22, style: "color: var(--sls-primary-red); flex-shrink: 0;")
+                        <div>
+                            <h4>Free SSL Re-issuance</h4>
+                            <p>Let's Encrypt or commercial SSL re-installation with automatic HTTP-to-HTTPS redirect.</p>
+                        </div>
+                    </div>
+                    <div class="sls-process-step" style="border-bottom: none; padding-bottom: 0;">
+                        @IconHelper.Svg("check-circle-2", 22, style: "color: var(--sls-primary-red); flex-shrink: 0;")
+                        <div>
+                            <h4>VPS Security Hardening</h4>
+                            <p>Fail2ban, UFW/CSF firewall rules, and SSH port hardening applied to your destination VPS.</p>
+                        </div>
+                    </div>
+                    <div class="sls-process-step" style="border-bottom: none; padding-bottom: 0;">
+                        @IconHelper.Svg("check-circle-2", 22, style: "color: var(--sls-primary-red); flex-shrink: 0;")
+                        <div>
+                            <h4>PHP &amp; Web Stack Optimization</h4>
+                            <p>OPcache enablement, PHP memory limit tuning, and Nginx caching configured free of charge.</p>
+                        </div>
+                    </div>
+                    <div class="sls-process-step" style="border-bottom: none; padding-bottom: 0;">
+                        @IconHelper.Svg("check-circle-2", 22, style: "color: var(--sls-primary-red); flex-shrink: 0;")
+                        <div>
+                            <h4>7 Days Post-Cutover Hypercare</h4>
+                            <p>Priority support engineer assigned to monitor error logs and answer questions for 7 days post-move.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 8: Migration FAQ -->
+<partial name="_FaqSection" model='new FaqSectionViewModel { Eyebrow = "GOT QUESTIONS?", Title = "Frequently Asked Questions", Subtitle = "Clear answers regarding zero-downtime cutovers, timelines, email preservation, OS upgrades, and rollback safety nets.", Items = Model.Faqs, IdPrefix = "mig-faq" }' />
+
+<!-- Section 9: CTA Banner -->
+<partial name="_CtaBanner" model='new CtaBannerViewModel { Title = "Ready for a Seamless KVM VPS Move?", Subtitle = "Fill out our quick migration request and a senior VPS migration specialist will review your setup and prepare your free migration plan.", CtaHref = "#migration-form" }' />
+
+<!-- Section 10: Detailed Migration Request Form -->
+<section id="migration-form" class="section-white">
+    <div class="sls-container">
+        <div class="sls-form-card">
+            <div class="sls-form-head">
+                <span class="eyebrow-pill">SEAMLESS TRANSFER</span>
+                <h2>Request a Zero-Downtime Migration</h2>
+                <p>
+                    Tell us where your servers live today and what you want to move. A senior migration
+                    engineer will inspect your scope and provide a free quote.
+                </p>
+            </div>
+
+            @if (TempData["MigrSuccessName"] is string successName)
+            {
+                var sizeText = TempData["MigrSuccessSize"] as string;
+                <div class="sls-form-success">
+                    <div style="margin-bottom: 0.5rem;">@IconHelper.Svg("check-circle-2", 28)</div>
+                    <div>
+                        Thank you, @successName! Your migration request for
+                        <strong>@TempData["MigrSuccessHost"]</strong> (@TempData["MigrSuccessPlatform"]@(!string.IsNullOrEmpty(sizeText) ? $", ~{sizeText} GB" : ""))
+                        has been logged with our migration desk. A senior migration specialist will reach out to @TempData["MigrSuccessEmail"] within 2 hours.
+                    </div>
+                </div>
+            }
+            else
+            {
+                <form asp-controller="Home" asp-action="SubmitMigration" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" style="color: #dc2626; margin-bottom: 1rem; font-size: 0.9rem;"></div>
+                    <div class="sls-form-grid-2">
+                        <div class="sls-field">
+                            <label for="migrFullName">Full name *</label>
+                            <input id="migrFullName" name="FullName" required class="sls-input" placeholder="e.g. Ananya Roy" value="@Model.Form.FullName" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="migrEmail">Email *</label>
+                            <input id="migrEmail" name="Email" type="email" required class="sls-input" placeholder="name@company.com" value="@Model.Form.Email" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="migrPhone">Phone *</label>
+                            <input id="migrPhone" name="Phone" type="tel" required class="sls-input" placeholder="+91 74016 66633" value="@Model.Form.Phone" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="migrCompany">Company</label>
+                            <input id="migrCompany" name="Company" class="sls-input" placeholder="Company or organization" value="@Model.Form.Company" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="migrCurrentHost">Current host or provider</label>
+                            <input id="migrCurrentHost" name="CurrentHost" class="sls-input" placeholder="e.g. GoDaddy, HostGator, AWS, Bluehost" value="@Model.Form.CurrentHost" />
+                            <span style="font-size: 0.8rem; color: var(--sls-muted);">Hint: The company where your site is hosted today</span>
+                        </div>
+                        <div class="sls-field">
+                            <label for="migrServerType">Current server type *</label>
+                            <select id="migrServerType" name="ServerType" class="sls-select">
+                                @{
+                                    var serverTypes = new[] { "Shared hosting", "VPS", "Cloud Server", "Dedicated Server", "Other" };
+                                    foreach (var t in serverTypes)
+                                    {
+                                        <option value="@t" selected="@(Model.Form.ServerType == t)">@t</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="sls-field">
+                            <label for="migrPlatform">Control Panel / Stack *</label>
+                            <select id="migrPlatform" name="Platform" class="sls-select">
+                                @{
+                                    var platforms = new[] { "cPanel / WHM", "Plesk", "DirectAdmin", "Docker / Custom Stack", "Not sure" };
+                                    foreach (var pl in platforms)
+                                    {
+                                        <option value="@pl" selected="@(Model.Form.Platform == pl)">@pl</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="sls-field">
+                            <label for="migrWebsiteCount">Number of websites</label>
+                            <input id="migrWebsiteCount" name="WebsiteCount" type="number" min="1" class="sls-input" placeholder="e.g. 1" value="@Model.Form.WebsiteCount" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="migrDataSize">Approximate data size (GB)</label>
+                            <input id="migrDataSize" name="DataSizeGb" class="sls-input" placeholder="e.g. 15" value="@Model.Form.DataSizeGb" />
+                            <span style="font-size: 0.8rem; color: var(--sls-muted);">Hint: Files, databases and email together. An estimate is fine</span>
+                        </div>
+                        <div class="sls-field">
+                            <label>Do you also need email moved? *</label>
+                            <div class="sls-radio-row">
+                                @{
+                                    var emailOpts = new[] { "Yes", "No", "Not sure" };
+                                    foreach (var opt in emailOpts)
+                                    {
+                                        <label class="sls-radio-label">
+                                            <input type="radio" name="NeedEmail" value="@opt" checked="@(Model.Form.NeedEmail == opt)" />
+                                            <span>@opt</span>
+                                        </label>
+                                    }
+                                }
+                            </div>
+                        </div>
+                        <div class="sls-field">
+                            <label for="migrSwitchDate">Preferred switch date</label>
+                            <input id="migrSwitchDate" name="SwitchDate" type="date" class="sls-input" value="@Model.Form.SwitchDate" />
+                            <span style="font-size: 0.8rem; color: var(--sls-muted);">Hint: We will confirm a convenient time with you</span>
+                        </div>
+                    </div>
+
+                    <div class="sls-field" style="margin-top: 0.75rem;">
+                        <label for="migrDetails">Anything we should know?</label>
+                        <textarea id="migrDetails" name="Details" class="sls-textarea" placeholder="Special software, large databases, tight deadlines...">@Model.Form.Details</textarea>
+                    </div>
+
+                    <label class="sls-consent-row">
+                        <input type="checkbox" name="Consent" value="true" required @(Model.Form.Consent ? "checked" : "") />
+                        <span>
+                            I would like to be contacted about my enquiry, and to receive offers and
+                            promotions from SuperVPSServers.com by email and WhatsApp.
+                        </span>
+                    </label>
+
+                    <div class="sls-form-submit-wrap">
+                        <button type="submit" class="btn-sls-red" style="padding: 0.95rem 2.4rem;">
+                            <span>Request a Migration</span> @IconHelper.Svg("arrow-right", 16)
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</section>

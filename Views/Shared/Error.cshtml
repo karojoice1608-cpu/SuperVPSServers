@@ -1,0 +1,20 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error - SuperVPSServers.com";
+}
+<section class="section-white">
+    <div class="sls-container" style="max-width: 720px; text-align: center;">
+        <span class="eyebrow-pill">SYSTEM NOTICE</span>
+        <h1 class="section-title">Something went wrong</h1>
+        <p class="section-subtitle" style="margin-bottom: 1.5rem;">
+            An unexpected error occurred while processing your request.
+        </p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="font-mono" style="font-size: 0.88rem; color: var(--sls-muted); margin-bottom: 1.75rem;">
+                Request ID: <strong>@Model.RequestId</strong>
+            </p>
+        }
+        <a href="/" class="btn-sls-red">Return to Home</a>
+    </div>
+</section>

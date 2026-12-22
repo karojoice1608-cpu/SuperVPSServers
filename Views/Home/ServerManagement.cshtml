@@ -1,0 +1,478 @@
+@model ServerManagementViewModel
+
+<!-- Hero -->
+<section class="sls-hero" style="padding: 4rem 0;">
+    <div class="sls-container">
+        <div class="sls-hero-grid">
+            <div>
+                <div class="sls-hero-tag">24×7 PROACTIVE SYSADMIN SUPPORT</div>
+                <h1>
+                    24×7 KVM VPS Server
+                    <span class="sls-hero-accent-word">Management</span> &amp; Proactive Care
+                </h1>
+                <p class="sls-hero-sub">
+                    Focus on shipping your product while our senior VPS administrators handle OS
+                    patching, firewall hardening, stack tuning, backups, and 24×7 incident response.
+                </p>
+                <div class="sls-hero-ctas">
+                    <a href="#management-plans" class="btn-sls-red">
+                        @IconHelper.Svg("shield", 17)
+                        View Support Plans
+                    </a>
+                </div>
+
+                <div class="sls-hero-trust-grid">
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("clock", 16)
+                        <span>24/7/365 Proactive Monitoring</span>
+                    </div>
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("award", 16)
+                        <span>Certified RHCE / LPIC Engineers</span>
+                    </div>
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("zap", 16)
+                        <span>15-Minute Emergency Response SLA</span>
+                    </div>
+                    <div class="sls-hero-trust-item">
+                        @IconHelper.Svg("lock", 16)
+                        <span>Zero Shared Root SaaS Access</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sls-subhero-visual">
+                <div class="sls-subhero-img-wrap">
+                    <img
+                        src="/images/vps-management-hero.jpg"
+                        alt="24x7 Enterprise VPS Monitoring and Server Management"
+                    />
+                    <div class="sls-hero-visual-overlay"></div>
+                    <div class="sls-hero-status-bar">
+                        <span class="sls-status-left">
+                            <span class="sls-pulse-dot"></span>
+                            <span>24×7 Proactive VPS Sysadmin NOC</span>
+                        </span>
+                        <span class="sls-status-sla">
+                            @IconHelper.Svg("shield-check", 14)
+                            <span>&lt;15 Min SLA</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="sls-subhero-caption">
+                    <span>Kernel Patching, CSF Hardening &amp; Stack Tuning</span>
+                    <span class="font-mono" style="color: #93c5fd; font-weight: 600;">
+                        RHCSA / LPIC Certified
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What Is VPS Server Management -->
+<section class="section-white">
+    <div class="sls-container">
+        <div class="sls-mig-split" style="align-items: center;">
+            <div>
+                <span class="eyebrow-pill">WHAT IS VPS SERVER MANAGEMENT?</span>
+                <h2 class="section-title" style="text-align: left;">
+                    Why Unmanaged VPS Operations Slow Teams Down, and How We Help
+                </h2>
+                <p class="section-subtitle" style="text-align: left; margin: 0 0 1rem;">
+                    A production VPS requires constant vigilance: security advisories, database
+                    slowdowns, log growth, backup verification, and sudden traffic spikes can pull your
+                    developers away from shipping product.
+                </p>
+                <p style="color: var(--sls-body); margin: 0;">
+                    At SuperVPSServers.com, our certified sysadmins take over day-to-day server
+                    operations. We harden, patch, tune, monitor, and recover your VPS nodes 24×7—whether
+                    hosted on our KVM infrastructure or external cloud providers—while you keep full
+                    root ownership.
+                </p>
+            </div>
+
+            <div class="sls-card-grid-2">
+                <div class="sls-feature-card">
+                    <div class="sls-icon-box">@IconHelper.Svg("activity")</div>
+                    <h4>24×7 Proactive Monitoring</h4>
+                    <p>
+                        1-minute synthetic checks, CPU/RAM alerts, and immediate human triage before end
+                        users ever notice an issue.
+                    </p>
+                </div>
+                <div class="sls-feature-card">
+                    <div class="sls-icon-box">@IconHelper.Svg("shield")</div>
+                    <h4>Kernel &amp; CVE Patching</h4>
+                    <p>
+                        Continuous OS and package vulnerability updates applied safely with pre-patch KVM
+                        rollback snapshots.
+                    </p>
+                </div>
+                <div class="sls-feature-card">
+                    <div class="sls-icon-box">@IconHelper.Svg("cpu")</div>
+                    <h4>Web &amp; Database Tuning</h4>
+                    <p>
+                        Custom NGINX, Apache, PHP-FPM, MySQL, PostgreSQL, and Redis optimization for
+                        high-concurrency traffic.
+                    </p>
+                </div>
+                <div class="sls-feature-card">
+                    <div class="sls-icon-box">@IconHelper.Svg("hard-drive")</div>
+                    <h4>Verified Backups &amp; Recovery</h4>
+                    <p>
+                        Encrypted off-node backups paired with periodic restore testing so disaster
+                        recovery never fails.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6 Engineering Care Cards -->
+<section class="section-blush">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">ENGINEERING CARE</span>
+            <h2 class="section-title">Six Pillars of Managed VPS Reliability</h2>
+        </div>
+        <div class="sls-card-grid-3">
+            @foreach (var card in Model.CareCards)
+            {
+                <div class="sls-feature-card">
+                    <div class="sls-icon-box">@IconHelper.Svg(card.Icon)</div>
+                    <h4>@card.Title</h4>
+                    <p>@card.Description</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Tiered Support Options Matrix -->
+<section id="management-plans" class="section-white">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">TIERED SUPPORT OPTIONS</span>
+            <h2 class="section-title">Choose the Level of VPS Support</h2>
+            <p class="section-subtitle">
+                Transparent monthly plans tailored for single production VPS nodes, busy high-traffic
+                e-commerce clusters, or enterprise multi-node KVM environments.
+            </p>
+        </div>
+
+        <div class="sls-table-wrap">
+            <table class="sls-comp-table">
+                <thead>
+                    <tr>
+                        <th class="col-plain" style="width: 31%;">Features</th>
+                        <th class="col-plain is-center" style="width: 23%;">Essential</th>
+                        <th class="col-vps is-center" style="width: 23%;">Business</th>
+                        <th class="col-plain is-center" style="width: 23%;">Complete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="col-feature">Monitoring Coverage</td>
+                        <td class="is-center">8 Hours</td>
+                        <td class="col-vps-highlight is-center"><span class="sls-accent-text">12 Hours</span></td>
+                        <td class="is-center"><strong>24/7</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Monitoring Type</td>
+                        <td class="is-center">Business Hours</td>
+                        <td class="col-vps-highlight is-center"><strong>Extended Hours</strong></td>
+                        <td class="is-center">Round-the-Clock</td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Manual Server Monitoring</td>
+                        <td class="is-center">During Coverage</td>
+                        <td class="col-vps-highlight is-center"><strong>During Coverage</strong></td>
+                        <td class="is-center">24/7</td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Server Health Checks</td>
+                        <td class="is-center">During Coverage</td>
+                        <td class="col-vps-highlight is-center"><strong>During Coverage</strong></td>
+                        <td class="is-center">Continuous</td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Performance Monitoring</td>
+                        <td class="is-center">During Coverage</td>
+                        <td class="col-vps-highlight is-center"><strong>During Coverage</strong></td>
+                        <td class="is-center">Continuous</td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Resource Utilization Checks</td>
+                        <td class="is-center">During Coverage</td>
+                        <td class="col-vps-highlight is-center"><strong>During Coverage</strong></td>
+                        <td class="is-center">Continuous</td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Issue Identification</td>
+                        <td class="is-center">During Coverage</td>
+                        <td class="col-vps-highlight is-center"><strong>During Coverage</strong></td>
+                        <td class="is-center">24/7</td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Technical Support Availability</td>
+                        <td class="is-center">Business Hours</td>
+                        <td class="col-vps-highlight is-center"><strong>Extended Hours</strong></td>
+                        <td class="is-center">24/7</td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Weekend Monitoring</td>
+                        <td class="is-center" style="color: var(--sls-muted);">Not Included</td>
+                        <td class="col-vps-highlight is-center" style="color: var(--sls-muted);">Not Included*</td>
+                        <td class="is-center">
+                            <span class="sls-included-badge">
+                                @IconHelper.Svg("check-circle-2", 15)
+                                Included
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Holiday Monitoring</td>
+                        <td class="is-center" style="color: var(--sls-muted);">Not Included</td>
+                        <td class="col-vps-highlight is-center" style="color: var(--sls-muted);">Not Included*</td>
+                        <td class="is-center">
+                            <span class="sls-included-badge">
+                                @IconHelper.Svg("check-circle-2", 15)
+                                Included
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Pricing</td>
+                        <td class="is-center"><strong>Custom Quote</strong></td>
+                        <td class="col-vps-highlight is-center"><span class="sls-accent-text">Custom Quote</span></td>
+                        <td class="is-center"><strong>Custom Quote</strong></td>
+                    </tr>
+                    <tr class="sls-comp-action-row">
+                        <td></td>
+                        <td class="is-center">
+                            <a href="#management-form" data-select-support-level="Essential" class="btn-sls-outline" style="padding: 0.7rem 1.4rem;">
+                                Select Essential
+                            </a>
+                        </td>
+                        <td class="col-vps-highlight is-center">
+                            <a href="#management-form" data-select-support-level="Business" class="btn-sls-red" style="padding: 0.7rem 1.4rem;">
+                                Select Business
+                            </a>
+                        </td>
+                        <td class="is-center">
+                            <a href="#management-form" data-select-support-level="Complete" class="btn-sls-outline" style="padding: 0.7rem 1.4rem;">
+                                Select Complete
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Self-Managed vs Managed Comparison -->
+<section id="self-vs-managed" class="section-blush">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="eyebrow-pill">COMPARISON</span>
+            <h2 class="section-title">Self-Managed or Managed? Pick What Suits You</h2>
+            <p class="section-subtitle">
+                Compare managing production VPS servers internally versus partnering with our
+                certified 24×7 engineering team.
+            </p>
+        </div>
+        <div class="sls-table-wrap">
+            <table class="sls-comp-table">
+                <thead>
+                    <tr>
+                        <th style="width: 35%;">Responsibility Area</th>
+                        <th style="width: 32%;">Self-Managed (Unmanaged)</th>
+                        <th class="col-vps" style="width: 33%;">SuperVPSServers Managed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="col-feature">OS Setup &amp; LEMP/LAMP Stack</td>
+                        <td>You execute all manual shell commands and troubleshooting</td>
+                        <td class="col-vps">
+                            <span class="sls-check-inline">
+                                @IconHelper.Svg("check-circle-2", 17)
+                                <span>Turnkey setup tuned for your application</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Kernel Security &amp; CVE Updates</td>
+                        <td>You track security advisories and run terminal patches</td>
+                        <td class="col-vps">
+                            <span class="sls-check-inline">
+                                @IconHelper.Svg("check-circle-2", 17)
+                                <span>Proactive testing and zero-day patching</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">3 AM Outage Alert Triaging</td>
+                        <td>Your team wakes up to investigate alarms and downtime</td>
+                        <td class="col-vps">
+                            <span class="sls-check-inline">
+                                @IconHelper.Svg("check-circle-2", 17)
+                                <span>Our 24×7 NOC handles it before you notice</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Database Query Tuning</td>
+                        <td>Requires hiring expensive external DBAs</td>
+                        <td class="col-vps">
+                            <span class="sls-check-inline">
+                                @IconHelper.Svg("check-circle-2", 17)
+                                <span>Included slow-query profiling &amp; indexing advice</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Disaster Recovery Drills</td>
+                        <td>Often neglected until data loss occurs</td>
+                        <td class="col-vps">
+                            <span class="sls-check-inline">
+                                @IconHelper.Svg("check-circle-2", 17)
+                                <span>Automated snapshots + periodic restoration tests</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-feature">Monthly Cost Equivalent</td>
+                        <td><span data-money data-inr="60000" data-usd="720">₹60,000</span>+ / mo for full-time internal sysadmin</td>
+                        <td class="col-vps">
+                            <span class="sls-accent-text">
+                                From only <span data-money data-inr="1499" data-usd="18">₹1,499</span> / mo
+                            </span>
+                            (Fraction of the cost)
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Who Is It For / Why Choose Us Tabs -->
+<section class="section-white" data-tabs-group="mgmt-audience">
+    <div class="sls-container">
+        <div class="sls-pill-tabs">
+            <button type="button" class="sls-pill-tab active" data-tab-btn="who">Who Is It For?</button>
+            <button type="button" class="sls-pill-tab" data-tab-btn="why">Why Choose Us?</button>
+        </div>
+
+        <div data-tab-panel="who">
+            <div class="sls-card-grid-4">
+                @foreach (var item in Model.WhoCards)
+                {
+                    <div class="sls-feature-card">
+                        <div class="sls-icon-box">@IconHelper.Svg(item.Icon)</div>
+                        <h4>@item.Title</h4>
+                        <p>@item.Description</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div data-tab-panel="why" style="display: none;">
+            <div class="sls-card-grid-4">
+                @foreach (var item in Model.WhyCards)
+                {
+                    <div class="sls-feature-card">
+                        <div class="sls-icon-box">@IconHelper.Svg(item.Icon)</div>
+                        <h4>@item.Title</h4>
+                        <p>@item.Description</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<partial name="_FaqSection" model='new FaqSectionViewModel { Eyebrow = "MANAGEMENT FAQ", Title = "Server Management Questions", Subtitle = "Details on onboarding, response SLAs, and supported VPS setups.", Items = Model.Faqs, IdPrefix = "mgmt-faq" }' />
+
+<partial name="_CtaBanner" model='new CtaBannerViewModel { Title = "Let Our VPS Engineers Run Your Server 24×7", Subtitle = "Get proactive monitoring, hardening, and database tuning backed by a formal response SLA.", CtaHref = "#management-form" }' />
+
+<!-- Engineer Callback Form -->
+<section id="management-form" class="section-blush">
+    <div class="sls-container">
+        <div class="sls-form-card">
+            <div class="sls-form-head">
+                <span class="eyebrow-pill">ENGINEER CALLBACK</span>
+                <h2>Request Managed VPS Onboarding</h2>
+                <p>Tell us your current hosting provider and preferred support tier.</p>
+            </div>
+            @if (TempData["MgmtSuccessName"] is string successName)
+            {
+                <div class="sls-form-success">
+                    <div style="margin-bottom: 0.4rem;">@IconHelper.Svg("check-circle-2", 26)</div>
+                    <div>
+                        Thank you, @successName! Our @TempData["MgmtSuccessLevel"] Management team will call you at @TempData["MgmtSuccessPhone"] or
+                        email @TempData["MgmtSuccessEmail"] shortly.
+                    </div>
+                </div>
+            }
+            else
+            {
+                <form asp-controller="Home" asp-action="SubmitManagement" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" style="color: #dc2626; margin-bottom: 1rem; font-size: 0.9rem;"></div>
+                    <div class="sls-form-grid-2">
+                        <div class="sls-field">
+                            <label for="m-name">Full Name *</label>
+                            <input id="m-name" name="Name" required class="sls-input" value="@Model.Form.Name" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="m-email">Email *</label>
+                            <input id="m-email" name="Email" type="email" required class="sls-input" value="@Model.Form.Email" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="m-phone">Phone Number *</label>
+                            <input id="m-phone" name="Phone" type="tel" required class="sls-input" value="@Model.Form.Phone" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="m-provider">Current Hosting Provider</label>
+                            <select id="m-provider" name="Provider" class="sls-select">
+                                @{
+                                    var providers = new[] { "SuperVPSServers.com", "DigitalOcean / Vultr / Linode", "AWS EC2 / Lightsail", "Contabo / Hetzner / OVH", "Other VPS Provider" };
+                                    foreach (var p in providers)
+                                    {
+                                        <option value="@p" selected="@(Model.Form.Provider == p)">@p</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="sls-field" style="margin-bottom: 1.15rem;">
+                        <label for="m-level">Support Level</label>
+                        <select id="m-level" name="SupportLevel" class="sls-select">
+                            @{
+                                var levels = new[] { "Essential", "Business", "Complete" };
+                                foreach (var l in levels)
+                                {
+                                    <option value="@l" selected="@(Model.Form.SupportLevel == l)">@l</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="sls-field" style="margin-bottom: 1.5rem;">
+                        <label for="m-notes">Server &amp; Workload Notes</label>
+                        <textarea id="m-notes" name="Notes" class="sls-textarea" placeholder="OS, control panel (if any), number of VPS nodes, or urgent pain points...">@Model.Form.Notes</textarea>
+                    </div>
+                    <div class="sls-form-submit-wrap">
+                        <button type="submit" class="btn-sls-red">
+                            Request Engineer Callback @IconHelper.Svg("arrow-right", 16)
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+    </div>
+</section>

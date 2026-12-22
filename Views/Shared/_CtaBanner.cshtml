@@ -1,0 +1,21 @@
+@model CtaBannerViewModel
+<section id="final-cta" class="sls-cta-banner-wrap">
+    <div class="sls-container">
+        <div class="sls-cta-banner">
+            <h2>@Model.Title</h2>
+            <p>@Model.Subtitle</p>
+            <div class="sls-cta-actions">
+                <a href="@Model.CtaHref" class="btn-sls-white">Get in touch</a>
+                <a
+                    href="https://wa.me/917401666633?text=Hello%20SuperVPSServers%20team%2C%20I%20would%20like%20to%20discuss%20a%20KVM%20VPS%20deployment."
+                    target="_blank"
+                    rel="noreferrer"
+                    class="btn-sls-dark"
+                >
+                    @IconHelper.Svg("message-circle", 18)
+                    WhatsApp us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
