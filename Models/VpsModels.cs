@@ -175,7 +175,7 @@ public class InquiryFormModel
 
     public string? Company { get; set; }
     public string? Message { get; set; }
-    public bool Consent { get; set; } = true;
+    public bool Consent { get; set; } = false;
 }
 
 public class ManagementFormModel
@@ -193,6 +193,7 @@ public class ManagementFormModel
     public string Provider { get; set; } = "SuperVPSServers.com";
     public string SupportLevel { get; set; } = "Business";
     public string? Notes { get; set; }
+    public bool Consent { get; set; } = false;
 }
 
 public class MigrationFormModel
@@ -218,7 +219,7 @@ public class MigrationFormModel
     public string? Details { get; set; }
 
     [Range(typeof(bool), "true", "true", ErrorMessage = "Please confirm contact consent.")]
-    public bool Consent { get; set; } = true;
+    public bool Consent { get; set; } = false;
 }
 
 public class ErrorViewModel

@@ -602,10 +602,17 @@
                             }
                         </select>
                     </div>
-                    <div class="sls-field" style="margin-bottom: 1.5rem;">
+                    <div class="sls-field">
                         <label for="m-notes">Server &amp; Workload Notes</label>
                         <textarea id="m-notes" name="Notes" class="sls-textarea" placeholder="OS, control panel (if any), number of VPS nodes, or urgent pain points...">@Model.Form.Notes</textarea>
                     </div>
+                    <label class="sls-consent-row">
+                        <input type="checkbox" name="Consent" value="true" checked="@Model.Form.Consent" />
+                        <span>
+                            I would like to be contacted about my enquiry, and to receive offers and
+                            promotions from SuperVPSServers.com by email and WhatsApp.
+                        </span>
+                    </label>
                     <div class="sls-form-submit-wrap">
                         <button type="submit" class="btn-sls-red">
                             Request Engineer Callback @IconHelper.Svg("arrow-right", 16)

@@ -1,6 +1,5 @@
 .sls-header-sticky {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 1020;
   background: var(--sls-grad-navbar);
   border-bottom: 1px solid var(--sls-border-navbar);

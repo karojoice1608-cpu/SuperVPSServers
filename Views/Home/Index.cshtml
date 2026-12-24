@@ -250,12 +250,6 @@
                             >@MoneyHelper.Inr(plan.MonthlyInr)</span>
                             <span class="sls-plan-period" data-plan-period>/ month</span>
                         </div>
-
-                        <div data-plan-note-monthly>
-                            <div class="sls-plan-yearly-note">
-                                Billed monthly &bull; Switch to Yearly for 20% off
-                            </div>
-                        </div>
                     </div>
 
                     <div class="sls-spec-grid">
@@ -793,10 +787,10 @@
                     </div>
 
                     <label class="sls-consent-row">
-                        <input type="checkbox" name="Consent" value="true" @(Model.Inquiry.Consent ? "checked" : "") />
+                        <input type="checkbox" name="Consent" value="true" checked="@Model.Inquiry.Consent" />
                         <span>
-                            I would like to be contacted about my enquiry and receive VPS provisioning
-                            guidance from SuperVPSServers.com.
+                            I would like to be contacted about my enquiry, and to receive offers and
+                            promotions from SuperVPSServers.com by email and WhatsApp.
                         </span>
                     </label>
 

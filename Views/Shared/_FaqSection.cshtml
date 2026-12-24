@@ -2,7 +2,6 @@
 @{
     var categories = new List<string> { "All FAQs" };
     categories.AddRange(Model.Items.Select(i => i.Category).Distinct());
-    var firstId = Model.Items.FirstOrDefault()?.Id ?? "";
 }
 <section class="section-white" data-faq-section="@Model.IdPrefix">
     <div class="sls-container">
@@ -42,9 +41,8 @@
         <div class="sls-faq-accordion" data-faq-list>
             @foreach (var faq in Model.Items)
             {
-                var isOpen = faq.Id == firstId;
                 <div
-                    class="sls-faq-item @(isOpen ? "open" : "")"
+                    class="sls-faq-item"
                     data-faq-item
                     data-category="@faq.Category"
                     data-search-text="@($"{faq.Question} {faq.Answer} {faq.Category}".ToLowerInvariant())"
@@ -53,12 +51,12 @@
                         type="button"
                         class="sls-faq-btn"
                         data-faq-toggle
-                        aria-expanded="@(isOpen ? "true" : "false")"
+                        aria-expanded="false"
                     >
                         <span>@faq.Question</span>
                         @IconHelper.Svg("chevron-down", 19, "sls-faq-chevron")
                     </button>
-                    <div class="sls-faq-body" style="@(isOpen ? "" : "display: none;")">@faq.Answer</div>
+                    <div class="sls-faq-body" style="display: none;">@faq.Answer</div>
                 </div>
             }
             <div
