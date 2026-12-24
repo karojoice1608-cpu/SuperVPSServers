@@ -18,16 +18,15 @@
         // Ignore storage errors
     }
 
-    function formatMoney(inrAmount, usdAmount, currencyOverride) {
+    function formatMoneyHtml(inrAmount, usdAmount, currencyOverride) {
         var cur = currencyOverride || state.currency;
         var amount = Number(cur === 'INR' ? inrAmount : usdAmount);
         var rounded = Math.round(amount * 100) / 100;
-        var decimals = Number.isInteger(rounded) ? 0 : 2;
         var locale = cur === 'INR' ? 'en-IN' : 'en-US';
-        var symbol = cur === 'INR' ? '₹' : '$';
-        return symbol + rounded.toLocaleString(locale, {
-            minimumFractionDigits: decimals,
-            maximumFractionDigits: decimals
+        var symbol = cur === 'INR' ? '\u20B9' : '$';
+        return '<span class="sls-currency-sym">' + symbol + '</span>' + rounded.toLocaleString(locale, {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2
         });
     }
 
@@ -51,7 +50,7 @@
             var inr = el.getAttribute('data-inr');
             var usd = el.getAttribute('data-usd');
             if (inr !== null && usd !== null) {
-                el.textContent = formatMoney(inr, usd);
+                el.innerHTML = formatMoneyHtml(inr, usd);
             }
         });
     }
@@ -66,18 +65,69 @@
             btn.classList.toggle('active', isActive);
         });
 
+        var isYearlyBilling = state.pricingBilling === 'yearly';
+        var bText1 = section.querySelector('[data-benefit-text-1]');
+        var bText3 = section.querySelector('[data-benefit-text-3]');
+        var bSave = section.querySelector('[data-benefit-save]');
+        var bPeriod = section.querySelector('[data-benefit-period]');
+        if (bText1) {
+            bText1.textContent = bText1.getAttribute(isYearlyBilling ? 'data-yearly' : 'data-monthly');
+        }
+        if (bText3) {
+            bText3.textContent = bText3.getAttribute(isYearlyBilling ? 'data-yearly' : 'data-monthly');
+        }
+        if (bSave) {
+            var sInr = bSave.getAttribute(isYearlyBilling ? 'data-yearly-inr' : 'data-monthly-inr');
+            var sUsd = bSave.getAttribute(isYearlyBilling ? 'data-yearly-usd' : 'data-monthly-usd');
+            if (sInr !== null && sUsd !== null) {
+                bSave.setAttribute('data-inr', sInr);
+                bSave.setAttribute('data-usd', sUsd);
+                bSave.innerHTML = formatMoneyHtml(sInr, sUsd);
+            }
+        }
+        if (bPeriod) {
+            bPeriod.textContent = isYearlyBilling ? '/yr' : '/mo';
+        }
+
         var cards = section.querySelectorAll('[data-plan-card]');
         cards.forEach(function (card) {
             var isYearly = state.pricingBilling === 'yearly';
-            var inr = card.getAttribute(isYearly ? 'data-yearly-inr' : 'data-monthly-inr');
-            var usd = card.getAttribute(isYearly ? 'data-yearly-usd' : 'data-monthly-usd');
+            var inr = card.getAttribute(isYearly ? 'data-annual-inr' : 'data-monthly-inr');
+            var usd = card.getAttribute(isYearly ? 'data-annual-usd' : 'data-monthly-usd');
+            var strikeInr = card.getAttribute(isYearly ? 'data-orig-annual-inr' : 'data-orig-monthly-inr');
+            var strikeUsd = card.getAttribute(isYearly ? 'data-orig-annual-usd' : 'data-orig-monthly-usd');
             var specsBase = card.getAttribute('data-specs-base');
+
+            var periodEl = card.querySelector('[data-plan-period]');
+            if (periodEl) {
+                periodEl.textContent = isYearly ? '/ year' : '/ month';
+            }
+
+            var strikeEl = card.querySelector('[data-plan-strike]');
+            if (strikeEl && strikeInr !== null && strikeUsd !== null) {
+                strikeEl.setAttribute('data-inr', strikeInr);
+                strikeEl.setAttribute('data-usd', strikeUsd);
+                strikeEl.innerHTML = formatMoneyHtml(strikeInr, strikeUsd);
+            }
+
+            var offBadge = card.querySelector('[data-plan-off-badge]');
+            if (offBadge) {
+                var activeNum = Number(state.currency === 'INR' ? inr : usd);
+                var strikeNum = Number(state.currency === 'INR' ? strikeInr : strikeUsd);
+                if (strikeNum > activeNum && strikeNum > 0) {
+                    var pct = Math.round(((strikeNum - activeNum) / strikeNum) * 100);
+                    offBadge.textContent = 'SAVE ' + pct + '%';
+                    offBadge.style.display = 'inline-block';
+                } else {
+                    offBadge.style.display = 'none';
+                }
+            }
 
             var amountEl = card.querySelector('[data-plan-amount]');
             if (amountEl) {
                 amountEl.setAttribute('data-inr', inr);
                 amountEl.setAttribute('data-usd', usd);
-                amountEl.textContent = formatMoney(inr, usd);
+                amountEl.innerHTML = formatMoneyHtml(inr, usd);
             }
 
             var monthlyNote = card.querySelector('[data-plan-note-monthly]');
@@ -87,13 +137,20 @@
 
             var cta = card.querySelector('[data-plan-cta]');
             if (cta && specsBase) {
-                var activePrice = state.currency === 'INR' ? inr : usd;
+                var annualInrAttr = card.getAttribute('data-annual-inr');
+                var annualUsdAttr = card.getAttribute('data-annual-usd');
+                var queryPrice = isYearly
+                    ? Number(state.currency === 'INR' ? annualInrAttr : annualUsdAttr)
+                    : Number(state.currency === 'INR' ? inr : usd);
+                var billingKey = isYearly ? 'yearly' : 'monthly';
                 var fullSpecs = specsBase + ', ' + (isYearly ? 'Yearly' : 'Monthly') + ')';
                 cta.setAttribute(
                     'href',
                     '/Contact?service=VPS&specs=' + encodeURIComponent(fullSpecs) +
-                    '&price=' + encodeURIComponent(formatQueryNumber(activePrice)) +
-                    '&currency=' + encodeURIComponent(state.currency)
+                    '&price=' + encodeURIComponent(formatQueryNumber(queryPrice)) +
+                    '&currency=' + encodeURIComponent(state.currency) +
+                    '&billing=' + encodeURIComponent(billingKey) +
+                    '#contact-form'
                 );
             }
         });
@@ -147,6 +204,7 @@
         var specIps = document.getElementById('calcSpecIps');
         var summaryTag = document.getElementById('calcSummaryTag');
         var priceEl = document.getElementById('calcPrice');
+        var unitEl = document.getElementById('calcUnit');
         var yearlyPill = document.getElementById('calcYearlyPill');
         var summaryDesc = document.getElementById('calcSummaryDesc');
         var ctaEl = document.getElementById('calcCta');
@@ -160,24 +218,32 @@
         if (specIps) specIps.textContent = plan.ips + ' Dedicated IP';
         if (summaryTag) summaryTag.textContent = plan.name + ' \u2022 KVM NVMe VPS';
 
-        var activeInr = isYearly ? plan.yearlyMonthlyInr : plan.monthlyInr;
-        var activeUsd = isYearly ? plan.yearlyMonthlyUsd : plan.monthlyUsd;
-        var activePrice = state.currency === 'INR' ? activeInr : activeUsd;
+        var activeMonthlyInr = isYearly ? plan.yearlyMonthlyInr : plan.monthlyInr;
+        var activeMonthlyUsd = isYearly ? plan.yearlyMonthlyUsd : plan.monthlyUsd;
+        var yearlyTotalInr = typeof plan.annualInr === 'number' ? plan.annualInr : plan.monthlyInr * 10;
+        var yearlyTotalUsd = typeof plan.annualUsd === 'number' ? plan.annualUsd : plan.monthlyUsd * 10;
+        var displayInr = isYearly ? yearlyTotalInr : activeMonthlyInr;
+        var displayUsd = isYearly ? yearlyTotalUsd : activeMonthlyUsd;
+        var queryPrice = state.currency === 'INR' ? displayInr : displayUsd;
 
         if (priceEl) {
-            priceEl.textContent = formatMoney(activeInr, activeUsd);
+            priceEl.innerHTML = formatMoneyHtml(displayInr, displayUsd);
+        }
+
+        if (unitEl) {
+            unitEl.textContent = isYearly ? '/ year' : '/ month';
         }
 
         if (yearlyPill) {
             if (isYearly) {
-                var yearlyTotalInr = plan.yearlyMonthlyInr * 12;
-                var yearlySaveInr = plan.monthlyInr * 12 - yearlyTotalInr;
-                var yearlyTotalUsd = plan.yearlyMonthlyUsd * 12;
-                var yearlySaveUsd = plan.monthlyUsd * 12 - yearlyTotalUsd;
+                var origAnnualInr = yearlyTotalInr * 1.25;
+                var origAnnualUsd = yearlyTotalUsd * 1.25;
+                var yearlySaveInr = origAnnualInr - yearlyTotalInr;
+                var yearlySaveUsd = origAnnualUsd - yearlyTotalUsd;
                 yearlyPill.style.display = 'inline-block';
-                yearlyPill.textContent =
-                    'Billed ' + formatMoney(yearlyTotalInr, yearlyTotalUsd) +
-                    ' / year (Save ' + formatMoney(yearlySaveInr, yearlySaveUsd) + ')';
+                yearlyPill.innerHTML =
+                    formatMoneyHtml(activeMonthlyInr, activeMonthlyUsd) +
+                    ' / month \u2022 Save ' + formatMoneyHtml(yearlySaveInr, yearlySaveUsd) + ' / year';
             } else {
                 yearlyPill.style.display = 'none';
             }
@@ -191,6 +257,7 @@
         }
 
         if (ctaEl) {
+            var billingKey = isYearly ? 'yearly' : 'monthly';
             var specsText =
                 plan.name + ' (' + plan.cpu + ', ' + plan.ram + ' RAM, ' + plan.storage +
                 ' NVMe, ' + plan.bandwidth + ' Bandwidth, ' + plan.ips + ' IP, ' +
@@ -198,8 +265,10 @@
             ctaEl.setAttribute(
                 'href',
                 '/Contact?service=VPS&specs=' + encodeURIComponent(specsText) +
-                '&price=' + encodeURIComponent(formatQueryNumber(activePrice)) +
-                '&currency=' + encodeURIComponent(state.currency)
+                '&price=' + encodeURIComponent(formatQueryNumber(queryPrice)) +
+                '&currency=' + encodeURIComponent(state.currency) +
+                '&billing=' + encodeURIComponent(billingKey) +
+                '#contact-form'
             );
         }
     }

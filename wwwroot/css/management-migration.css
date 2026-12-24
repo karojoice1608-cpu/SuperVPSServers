@@ -242,47 +242,70 @@
   color: #e2e8f0;
 }
 
+.sls-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2rem;
+}
+
 .sls-step-card {
   position: relative;
-  background: #ffffff;
-  border: 1px solid var(--sls-border-crimson-soft);
-  border-radius: 16px;
-  padding: 2rem 1.75rem 1.75rem;
-  box-shadow: var(--sls-shadow-card);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.5rem 1rem;
+  box-shadow: none;
+  text-align: center;
+  transition: transform 0.22s ease;
 }
 
 .sls-step-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--sls-shadow-card-hover);
-  border-color: rgba(59, 130, 246, 0.42);
 }
 
 .sls-step-num-lg {
-  width: 42px;
-  height: 42px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: var(--sls-grad-btn);
+  background: var(--sls-grad-active-tab);
   color: #ffffff;
   font-family: var(--sls-font-heading);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.1rem;
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+  margin-bottom: 1.15rem;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.34);
 }
 
 .sls-step-card h4 {
-  font-size: 1.15rem;
-  margin-bottom: 0.55rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--sls-heading);
+  margin-bottom: 0.5rem;
 }
 
 .sls-step-card p {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
   color: var(--sls-body);
-  margin: 0;
+  max-width: 310px;
+  margin: 0 auto;
+}
+
+@media (max-width: 960px) {
+  .sls-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .sls-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
 }
 
 .sls-quote-card {
@@ -291,6 +314,263 @@
   border-radius: 18px;
   padding: 2.25rem;
   box-shadow: var(--sls-shadow-card);
+}
+
+/* Dark Pill Tab Bar for Migration Quote Section */
+.sls-mig-dark-tabs-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.sls-mig-dark-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 5px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #080d1a 0%, #0f1830 100%);
+  border: 1px solid rgba(59, 130, 246, 0.32);
+  box-shadow: 0 10px 26px rgba(8, 11, 20, 0.16);
+}
+
+.sls-mig-dark-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: var(--sls-font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.65rem 1.45rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sls-mig-dark-tab:hover {
+  color: #ffffff;
+}
+
+.sls-mig-dark-tab.active {
+  background: var(--sls-grad-btn);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+}
+
+.sls-mig-tab-title {
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  color: var(--sls-heading);
+  margin: 0 0 0.4rem;
+}
+
+.sls-mig-tab-sub {
+  font-size: 0.95rem;
+  color: var(--sls-body);
+  margin: 0 0 1.5rem;
+}
+
+.sls-mig-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--sls-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.sls-mig-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.sls-mig-table thead th {
+  background: #f8faff;
+  color: var(--sls-heading);
+  font-family: var(--sls-font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--sls-border);
+}
+
+.sls-mig-table tbody td {
+  padding: 0.95rem 1.15rem;
+  font-size: 0.91rem;
+  color: var(--sls-body);
+  border-bottom: 1px solid var(--sls-border);
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+.sls-mig-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sls-mig-table tbody tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+.sls-mig-table--bordered th,
+.sls-mig-table--bordered td {
+  border-right: 1px solid var(--sls-border);
+}
+
+.sls-mig-table--bordered th:last-child,
+.sls-mig-table--bordered td:last-child {
+  border-right: none;
+}
+
+.sls-mig-table--bordered thead th.col-accent {
+  color: var(--sls-red-hover);
+  background: #f3f6fc;
+}
+
+.sls-mig-table--bordered tbody td.col-accent {
+  color: var(--sls-red-hover);
+  font-weight: 700;
+}
+
+.sls-mig-cell-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  color: var(--sls-heading);
+}
+
+.sls-mig-cell-label svg {
+  color: var(--sls-primary-red);
+  flex-shrink: 0;
+}
+
+/* Included With Every Migration Card */
+.sls-mig-commit-card {
+  margin-top: 1.75rem;
+  background: #ffffff;
+  border: 1px solid var(--sls-border-crimson-soft);
+  border-radius: 18px;
+  padding: 2.25rem;
+  box-shadow: var(--sls-shadow-card);
+  display: grid;
+  grid-template-columns: 1.45fr 0.75fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.sls-mig-commit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.sls-mig-commit-head h3 {
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  color: var(--sls-heading);
+  margin: 0;
+}
+
+.sls-mig-commit-sub {
+  font-size: 0.95rem;
+  color: var(--sls-body);
+  margin: 0 0 1.35rem;
+}
+
+.sls-mig-commit-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sls-mig-commit-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--sls-body);
+}
+
+.sls-mig-commit-list svg {
+  color: #16a34a;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sls-mig-ready-box {
+  background: var(--sls-soft-grey);
+  border: 1px solid var(--sls-red-border);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sls-mig-ready-box h4 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--sls-heading);
+  margin: 0;
+}
+
+.sls-mig-ready-box p {
+  font-size: 0.9rem;
+  color: var(--sls-body);
+  margin: 0 0 0.25rem;
+}
+
+.sls-mig-ready-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sls-heading);
+  transition: color 0.15s ease;
+}
+
+.sls-mig-ready-phone:hover {
+  color: var(--sls-primary-red);
+}
+
+@media (max-width: 960px) {
+  .sls-mig-commit-card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .sls-mig-commit-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .sls-mig-dark-tabs {
+    border-radius: 16px;
+    width: 100%;
+  }
+  .sls-mig-dark-tab {
+    width: 100%;
+    justify-content: center;
+  }
+  .sls-quote-card,
+  .sls-mig-commit-card {
+    padding: 1.5rem 1.25rem;
+  }
 }
 
 .sls-quote-callout {
@@ -467,11 +747,278 @@
   color: #93c5fd;
 }
 
+.sls-visit-card--horizontal {
+  margin-top: 3rem;
+  padding: 2.25rem 2.5rem;
+}
+
+.sls-visit-card--horizontal .sls-visit-title {
+  margin-bottom: 1.5rem;
+}
+
+.sls-visit-card--horizontal .sls-visit-rows {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.sls-visit-card--horizontal .sls-visit-row {
+  padding: 0.25rem 1.75rem;
+  border-bottom: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  align-items: center;
+}
+
+.sls-visit-card--horizontal .sls-visit-row:first-child {
+  padding-left: 0;
+}
+
+.sls-visit-card--horizontal .sls-visit-row:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+@media (max-width: 960px) {
+  .sls-visit-card--horizontal .sls-visit-rows {
+    grid-template-columns: 1fr;
+  }
+
+  .sls-visit-card--horizontal .sls-visit-row {
+    padding: 1.1rem 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .sls-visit-card--horizontal .sls-visit-row:first-child {
+    padding-top: 0;
+  }
+
+  .sls-visit-card--horizontal .sls-visit-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+/* Right-side Summary Card (Server Management & Migration Section 2) */
+.sls-side-summary-card {
+  background: var(--sls-soft-grey);
+  border: 1px solid var(--sls-border-crimson-soft);
+  border-radius: 18px;
+  padding: 2.1rem 2.25rem;
+  box-shadow: 0 12px 30px rgba(11, 18, 33, 0.05);
+}
+
+.sls-side-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.sls-side-summary-head svg {
+  color: var(--sls-primary-red);
+  flex-shrink: 0;
+}
+
+.sls-side-summary-head h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--sls-heading);
+  margin: 0;
+}
+
+.sls-side-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sls-side-summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.sls-side-summary-icon {
+  color: var(--sls-primary-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.sls-side-summary-item h4 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--sls-heading);
+  margin: 0 0 0.2rem;
+}
+
+.sls-side-summary-item p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--sls-body);
+  margin: 0;
+}
+
+/* Minimal Care Pillar Card (Image 3 style) */
+.sls-care-minimal-card {
+  background: #ffffff;
+  border: 1px solid var(--sls-border);
+  border-radius: 16px;
+  padding: 1.85rem 1.75rem;
+  box-shadow: 0 4px 16px rgba(11, 18, 33, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sls-care-minimal-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sls-primary-red);
+  box-shadow: var(--sls-shadow-card-hover);
+}
+
+.sls-care-minimal-icon {
+  color: var(--sls-primary-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.sls-care-minimal-card h4 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--sls-heading);
+  margin: 0 0 0.5rem;
+}
+
+.sls-care-minimal-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--sls-body);
+  margin: 0;
+}
+
+/* Dark-Header Migration Types Table */
+.sls-mig-types-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--sls-border-crimson-soft);
+  background: #ffffff;
+  box-shadow: var(--sls-shadow-card);
+}
+
+.sls-mig-types-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.sls-mig-types-table thead th {
+  background: linear-gradient(90deg, #080d1a 0%, #0f1b38 100%);
+  color: #ffffff;
+  font-family: var(--sls-font-heading);
+  font-size: 0.94rem;
+  font-weight: 700;
+  padding: 1.15rem 1.5rem;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.sls-mig-types-table tbody td {
+  padding: 1.1rem 1.5rem;
+  font-size: 0.94rem;
+  color: var(--sls-body);
+  border-bottom: 1px solid var(--sls-border-crimson-soft);
+  vertical-align: middle;
+  line-height: 1.55;
+}
+
+.sls-mig-types-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sls-mig-types-table tbody tr:nth-child(even) td {
+  background: var(--sls-soft-grey);
+}
+
+.sls-mig-types-table tbody td:first-child {
+  font-family: var(--sls-font-heading);
+  font-weight: 700;
+  color: var(--sls-heading);
+}
+
+.sls-mig-th-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sls-mig-th-label svg {
+  color: #60a5fa;
+  flex-shrink: 0;
+}
+
+.sls-mig-types-table--mgmt tbody td {
+  border-right: 1px solid var(--sls-border-crimson-soft);
+}
+
+.sls-mig-types-table--mgmt tbody td:last-child {
+  border-right: none;
+  font-weight: 600;
+  color: var(--sls-heading);
+}
+
+/* Centered Migration Promises Cards (Our Guarantees) */
+.sls-promise-card {
+  background: var(--sls-soft-grey);
+  border: 1px solid var(--sls-border-crimson-soft);
+  border-radius: 16px;
+  padding: 2.1rem 1.75rem;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(11, 18, 33, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.sls-promise-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sls-primary-red);
+  box-shadow: var(--sls-shadow-card-hover);
+}
+
+.sls-promise-icon {
+  color: var(--sls-primary-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.sls-promise-card h4 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--sls-heading);
+  margin: 0 0 0.55rem;
+}
+
+.sls-promise-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--sls-body);
+  margin: 0;
+}
+
 @media (max-width: 960px) {
   .sls-mgmt-grid,
   .sls-mig-split,
   .sls-contact-tiles {
     grid-template-columns: 1fr;
+  }
+
+  .sls-side-summary-card {
+    padding: 1.65rem 1.35rem;
   }
 
   .sls-legal-card {

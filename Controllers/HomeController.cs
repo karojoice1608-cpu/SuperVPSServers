@@ -123,12 +123,14 @@ public class HomeController : Controller
     }
 
     [HttpGet("/Contact")]
-    public IActionResult Contact(string? service, string? specs, string? price, string? currency)
+    public IActionResult Contact(string? service, string? specs, string? price, string? currency, string? billing)
     {
         ViewData["Title"] = "Contact & 24×7 Support - SuperVPSServers.com";
         ViewData["ActiveNav"] = "contact";
 
         var resolvedCurrency = string.IsNullOrWhiteSpace(currency) ? "INR" : currency.ToUpperInvariant();
+        var isYearly = string.Equals(billing, "yearly", StringComparison.OrdinalIgnoreCase);
+        var periodLabel = isYearly ? "year" : "month";
         var form = new InquiryFormModel();
 
         if (!string.IsNullOrWhiteSpace(specs) || !string.IsNullOrWhiteSpace(price) || !string.IsNullOrWhiteSpace(service))
@@ -144,7 +146,17 @@ public class HomeController : Controller
             }
             if (!string.IsNullOrWhiteSpace(price))
             {
-                lines.Add($"Estimated Rate: {symbol}{price}/month ({resolvedCurrency})");
+                var displayPrice = price;
+                if (decimal.TryParse(price, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var parsedPrice))
+                {
+                    var culture = resolvedCurrency == "USD"
+                        ? new System.Globalization.CultureInfo("en-US")
+                        : new System.Globalization.CultureInfo("en-IN");
+                    displayPrice = parsedPrice % 1 == 0
+                        ? parsedPrice.ToString("N0", culture)
+                        : parsedPrice.ToString("#,##0.##", culture);
+                }
+                lines.Add($"Estimated Rate: {symbol}{displayPrice}/{periodLabel} ({resolvedCurrency})");
             }
             lines.Add(string.Empty);
             lines.Add("Please share provisioning availability and next steps.");

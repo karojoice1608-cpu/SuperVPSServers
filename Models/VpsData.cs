@@ -7,12 +7,14 @@ public static class VpsData
         new VpsPlan
         {
             Id = "nvme-2",
-            Name = "NVMe 2",
+            Name = "SMALL BIZ",
             Tagline = "Entry KVM NVMe virtual server for lightweight apps, APIs & staging",
+            OriginalMonthlyInr = 1000,
             MonthlyInr = 800,
-            YearlyMonthlyInr = 670,
-            MonthlyUsd = 10,
-            YearlyMonthlyUsd = 8,
+            YearlyMonthlyInr = 667,
+            OriginalMonthlyUsd = 13.375m,
+            MonthlyUsd = 10.7m,
+            YearlyMonthlyUsd = 8.92m,
             Specs = new VpsSpecs
             {
                 Cpu = "1 Core",
@@ -39,13 +41,15 @@ public static class VpsData
         new VpsPlan
         {
             Id = "nvme-4",
-            Name = "NVMe 4",
+            Name = "SME",
             Tagline = "Balanced KVM NVMe node for production websites, SaaS & containers",
             Featured = true,
+            OriginalMonthlyInr = 1250,
             MonthlyInr = 1000,
-            YearlyMonthlyInr = 830,
-            MonthlyUsd = 12,
-            YearlyMonthlyUsd = 10,
+            YearlyMonthlyInr = 833,
+            OriginalMonthlyUsd = 16.625m,
+            MonthlyUsd = 13.3m,
+            YearlyMonthlyUsd = 11.08m,
             Specs = new VpsSpecs
             {
                 Cpu = "2 Cores",
@@ -72,12 +76,14 @@ public static class VpsData
         new VpsPlan
         {
             Id = "nvme-8",
-            Name = "NVMe 8",
+            Name = "CORPORATE",
             Tagline = "High-performance NVMe compute for busy databases, Docker & clusters",
+            OriginalMonthlyInr = 3250,
             MonthlyInr = 2600,
-            YearlyMonthlyInr = 2170,
-            MonthlyUsd = 31,
-            YearlyMonthlyUsd = 26,
+            YearlyMonthlyInr = 2167,
+            OriginalMonthlyUsd = 43.375m,
+            MonthlyUsd = 34.7m,
+            YearlyMonthlyUsd = 28.92m,
             Specs = new VpsSpecs
             {
                 Cpu = "4 Cores",
@@ -105,30 +111,30 @@ public static class VpsData
 
     public static readonly List<CalculatorPlan> CalculatorPlans =
     [
-        new CalculatorPlan { Id = "nvme-2", Name = "NVMe 2", Cpu = "1 Core", Ram = "2 GB", Storage = "50 GB", Bandwidth = "1 TB", Ips = "1", MonthlyInr = 800, YearlyMonthlyInr = 670, MonthlyUsd = 10, YearlyMonthlyUsd = 8 },
-        new CalculatorPlan { Id = "nvme-4", Name = "NVMe 4", Cpu = "2 Cores", Ram = "4 GB", Storage = "100 GB", Bandwidth = "2 TB", Ips = "1", MonthlyInr = 1000, YearlyMonthlyInr = 830, MonthlyUsd = 12, YearlyMonthlyUsd = 10 },
-        new CalculatorPlan { Id = "nvme-8", Name = "NVMe 8", Cpu = "4 Cores", Ram = "8 GB", Storage = "200 GB", Bandwidth = "3 TB", Ips = "1", MonthlyInr = 2600, YearlyMonthlyInr = 2170, MonthlyUsd = 31, YearlyMonthlyUsd = 26 },
-        new CalculatorPlan { Id = "nvme-12", Name = "NVMe 12", Cpu = "4 Cores", Ram = "12 GB", Storage = "300 GB", Bandwidth = "4 TB", Ips = "1", MonthlyInr = 3100, YearlyMonthlyInr = 2580, MonthlyUsd = 37, YearlyMonthlyUsd = 31 },
-        new CalculatorPlan { Id = "nvme-12-plus", Name = "NVMe 12+", Cpu = "6 Cores", Ram = "12 GB", Storage = "350 GB", Bandwidth = "5 TB", Ips = "1", MonthlyInr = 4100, YearlyMonthlyInr = 3420, MonthlyUsd = 49, YearlyMonthlyUsd = 41 },
-        new CalculatorPlan { Id = "nvme-16", Name = "NVMe 16", Cpu = "6 Cores", Ram = "16 GB", Storage = "400 GB", Bandwidth = "6 TB", Ips = "1", MonthlyInr = 5200, YearlyMonthlyInr = 4330, MonthlyUsd = 63, YearlyMonthlyUsd = 52 },
-        new CalculatorPlan { Id = "nvme-16-plus", Name = "NVMe 16+", Cpu = "8 Cores", Ram = "16 GB", Storage = "450 GB", Bandwidth = "8 TB", Ips = "1", MonthlyInr = 7800, YearlyMonthlyInr = 6500, MonthlyUsd = 94, YearlyMonthlyUsd = 78 },
-        new CalculatorPlan { Id = "nvme-32", Name = "NVMe 32", Cpu = "8 Cores", Ram = "32 GB", Storage = "500 GB", Bandwidth = "16 TB", Ips = "1", MonthlyInr = 10400, YearlyMonthlyInr = 8670, MonthlyUsd = 125, YearlyMonthlyUsd = 104 }
+        new CalculatorPlan { Id = "nvme-2", Name = "NVMe 2", Cpu = "1 Core", Ram = "2 GB", Storage = "50 GB", Bandwidth = "1 TB", Ips = "1", MonthlyInr = 800, YearlyMonthlyInr = 667, MonthlyUsd = 10.7m, YearlyMonthlyUsd = 8.92m },
+        new CalculatorPlan { Id = "nvme-4", Name = "NVMe 4", Cpu = "2 Cores", Ram = "4 GB", Storage = "100 GB", Bandwidth = "2 TB", Ips = "1", MonthlyInr = 1000, YearlyMonthlyInr = 833, MonthlyUsd = 13.3m, YearlyMonthlyUsd = 11.08m },
+        new CalculatorPlan { Id = "nvme-8", Name = "NVMe 8", Cpu = "4 Cores", Ram = "8 GB", Storage = "200 GB", Bandwidth = "3 TB", Ips = "1", MonthlyInr = 2600, YearlyMonthlyInr = 2167, MonthlyUsd = 34.7m, YearlyMonthlyUsd = 28.92m },
+        new CalculatorPlan { Id = "nvme-12", Name = "NVMe 12", Cpu = "4 Cores", Ram = "12 GB", Storage = "300 GB", Bandwidth = "4 TB", Ips = "1", MonthlyInr = 3100, YearlyMonthlyInr = 2583, MonthlyUsd = 41.3m, YearlyMonthlyUsd = 34.42m },
+        new CalculatorPlan { Id = "nvme-12-plus", Name = "NVMe 12+", Cpu = "6 Cores", Ram = "12 GB", Storage = "350 GB", Bandwidth = "5 TB", Ips = "1", MonthlyInr = 4100, YearlyMonthlyInr = 3417, MonthlyUsd = 54.7m, YearlyMonthlyUsd = 45.58m },
+        new CalculatorPlan { Id = "nvme-16", Name = "NVMe 16", Cpu = "6 Cores", Ram = "16 GB", Storage = "400 GB", Bandwidth = "6 TB", Ips = "1", MonthlyInr = 5200, YearlyMonthlyInr = 4333, MonthlyUsd = 69.3m, YearlyMonthlyUsd = 57.75m },
+        new CalculatorPlan { Id = "nvme-16-plus", Name = "NVMe 16+", Cpu = "8 Cores", Ram = "16 GB", Storage = "450 GB", Bandwidth = "8 TB", Ips = "1", MonthlyInr = 7800, YearlyMonthlyInr = 6500, MonthlyUsd = 104, YearlyMonthlyUsd = 86.67m },
+        new CalculatorPlan { Id = "nvme-32", Name = "NVMe 32", Cpu = "8 Cores", Ram = "32 GB", Storage = "500 GB", Bandwidth = "16 TB", Ips = "1", MonthlyInr = 10400, YearlyMonthlyInr = 8667, MonthlyUsd = 138.7m, YearlyMonthlyUsd = 115.58m }
     ];
 
     public static readonly List<FeatureItem> KeyFeatures =
     [
-        new FeatureItem { Id = "kvm-isolation", Title = "True KVM Isolation", Description = "Every VPS runs inside an isolated KVM hypervisor kernel with guaranteed vCPU, RAM, and zero noisy-neighbor interference.", Icon = "cpu" },
-        new FeatureItem { Id = "nvme-speed", Title = "Gen4 NVMe Performance", Description = "Enterprise NVMe SSD arrays in hardware RAID-10 deliver ultra-low latency and up to 6× faster IOPS than standard SATA SSDs.", Icon = "zap" },
-        new FeatureItem { Id = "root-access", Title = "Full Root & VNC Access", Description = "Complete SSH root privileges, custom kernel parameters, Docker/Kubernetes support, and browser-based HTML5 VNC rescue console.", Icon = "terminal" },
-        new FeatureItem { Id = "advanced-security", Title = "Always-On DDoS Shield", Description = "Automated 2.5 Tbps inline network scrubbing, custom cloud firewall rules, and isolated private VLAN networking.", Icon = "shield" },
-        new FeatureItem { Id = "uptime-sla", Title = "99.99% Uptime SLA", Description = "Redundant N+1 power feeds, dual-homed Tier-1 BGP carriers, and live host-node health monitoring back our network guarantee.", Icon = "activity" },
-        new FeatureItem { Id = "instant-os", Title = "60-Second Provisioning", Description = "Deploy clean VPS OS templates or 1-click Docker & control panel stacks automatically in under a minute.", Icon = "rocket" },
-        new FeatureItem { Id = "easy-scaling", Title = "Seamless Vertical Scaling", Description = "Upgrade vCPU cores, ECC memory, and NVMe storage on demand as your traffic grows—without migrating IP addresses.", Icon = "trending-up" },
-        new FeatureItem { Id = "expert-support", Title = "24×7 Sysadmin Assistance", Description = "Direct access to certified VPS & cloud virtualization engineers around the clock via ticket, live chat, and phone.", Icon = "headphones" },
-        new FeatureItem { Id = "ecc-memory", Title = "Enterprise ECC DDR5 Memory", Description = "Error-correcting DDR5 RAM prevents silent memory corruption and keeps Redis, PostgreSQL, and API workloads stable.", Icon = "layers" },
-        new FeatureItem { Id = "zero-overselling", Title = "Zero RAM Overselling", Description = "Strictly dedicated memory pages ensure your applications always have 100% of their purchased RAM ready under peak load.", Icon = "server" },
-        new FeatureItem { Id = "10gbps-networking", Title = "10 Gbps Redundant Uplinks", Description = "Dual-bonded 10 Gbps network ports per hypervisor deliver low-latency routing with static IPv4 and routed /64 IPv6.", Icon = "network" },
-        new FeatureItem { Id = "live-snapshots", Title = "Live Snapshots & Backups", Description = "Capture point-in-time KVM snapshots before major updates and restore cleanly with automated offsite backup retention.", Icon = "refresh-cw" }
+        new FeatureItem { Id = "kvm-isolation", Title = "True KVM Isolation", Description = "Isolated KVM kernel with guaranteed vCPU, RAM, and zero noisy neighbors.", Icon = "cpu" },
+        new FeatureItem { Id = "nvme-speed", Title = "Gen4 NVMe Performance", Description = "Hardware RAID-10 NVMe arrays deliver up to 6× faster IOPS than SATA SSDs.", Icon = "zap" },
+        new FeatureItem { Id = "root-access", Title = "Full Root & VNC Access", Description = "Full SSH root, Docker support, and browser HTML5 VNC rescue console.", Icon = "terminal" },
+        new FeatureItem { Id = "advanced-security", Title = "Always-On DDoS Shield", Description = "2.5 Tbps inline scrubbing, cloud firewall rules, and private VLANs.", Icon = "shield" },
+        new FeatureItem { Id = "uptime-sla", Title = "99.99% Uptime SLA", Description = "Redundant N+1 power and dual-homed Tier-1 BGP carriers back our SLA.", Icon = "activity" },
+        new FeatureItem { Id = "instant-os", Title = "60-Second Provisioning", Description = "Launch clean OS images or 1-click Docker stacks in under a minute.", Icon = "rocket" },
+        new FeatureItem { Id = "easy-scaling", Title = "Seamless Vertical Scaling", Description = "Upgrade vCPU, RAM, and NVMe on demand without migrating your IP.", Icon = "trending-up" },
+        new FeatureItem { Id = "expert-support", Title = "24×7 Sysadmin Assistance", Description = "Certified VPS engineers on call 24×7 via ticket, chat, and phone.", Icon = "headphones" },
+        new FeatureItem { Id = "ecc-memory", Title = "Enterprise ECC DDR5 Memory", Description = "Error-correcting DDR5 RAM keeps databases and APIs rock-solid.", Icon = "layers" },
+        new FeatureItem { Id = "zero-overselling", Title = "Zero RAM Overselling", Description = "Dedicated memory pages ensure 100% purchased RAM under peak load.", Icon = "server" },
+        new FeatureItem { Id = "10gbps-networking", Title = "10 Gbps Redundant Uplinks", Description = "Dual-bonded 10 Gbps ports with static IPv4 and routed /64 IPv6.", Icon = "network" },
+        new FeatureItem { Id = "live-snapshots", Title = "Live Snapshots & Backups", Description = "Point-in-time KVM snapshots and automated offsite backup retention.", Icon = "refresh-cw" }
     ];
 
     public static readonly List<FeatureItem> SecurityReliability =
@@ -201,7 +207,14 @@ public static class VpsData
         new FaqItem { Id = "faq-3", Category = "Provisioning & KVM", Question = "Can I scale my vCPU, RAM, or NVMe storage later without migrating?", Answer = "Yes. You can vertically scale CPU cores, ECC RAM, and NVMe storage right from your dashboard at any time. Your static IP addresses, OS configuration, and data remain completely intact." },
         new FaqItem { Id = "faq-4", Category = "Root & Snapshots", Question = "How do automated snapshots and off-node backups work?", Answer = "Live KVM snapshots capture the exact point-in-time state of your NVMe volume before risky updates so you can roll back in one click. Off-node encrypted backups store daily or weekly copies in an isolated storage cluster for disaster recovery." },
         new FaqItem { Id = "faq-5", Category = "Network & SLA", Question = "Can I run cPanel, DirectAdmin, CyberPanel, Docker, or custom ISOs?", Answer = "Absolutely. Because SuperVPSServers runs true KVM virtualization (never OpenVZ containers), you can install cPanel/WHM, DirectAdmin, Plesk, CyberPanel, Docker, Kubernetes, WireGuard VPN, or upload your own custom bootable ISO." },
-        new FaqItem { Id = "faq-6", Category = "Network & SLA", Question = "What DDoS protection, IP subnets, and uptime SLA are included?", Answer = "Every VPS includes a 99.99% network & hypervisor uptime SLA, up to 10 Gbps uplinks, 2.5 Tbps inline L3/L4 DDoS scrubbing, static IPv4 (additional /29 or /28 subnets available), a routed /64 IPv6 block, and instant rDNS (PTR) management." }
+        new FaqItem { Id = "faq-6", Category = "Network & SLA", Question = "What DDoS protection, IP subnets, and uptime SLA are included?", Answer = "Every VPS includes a 99.99% network & hypervisor uptime SLA, up to 10 Gbps uplinks, 2.5 Tbps inline L3/L4 DDoS scrubbing, static IPv4 (additional /29 or /28 subnets available), a routed /64 IPv6 block, and instant rDNS (PTR) management." },
+        new FaqItem { Id = "faq-7", Category = "Provisioning & KVM", Question = "What is a KVM VPS server, and how does it differ from Shared Hosting?", Answer = "Unlike Shared Web Hosting—where multiple clients share the same OS and server resources—a KVM VPS runs inside an isolated hardware-virtualized kernel with dedicated vCPU cores, guaranteed ECC RAM, Gen4 NVMe storage, and full root access. It delivers predictable performance, stronger security, and complete control for growing businesses and applications." },
+        new FaqItem { Id = "faq-8", Category = "Provisioning & KVM", Question = "Can I host multiple websites within one VPS plan?", Answer = "Yes. You can host as many websites and domains as your vCPU, RAM, and NVMe storage allow by adding secondary domains through a control panel (cPanel, Plesk, DirectAdmin, or CyberPanel) or configuring NGINX/Apache virtual hosts directly." },
+        new FaqItem { Id = "faq-9", Category = "Support & Billing", Question = "Is there a money-back guarantee?", Answer = "Yes. All standard pre-configured KVM VPS plans include a 100% risk-free, 30-day money-back guarantee. Custom high-capacity orders, third-party software licenses (such as cPanel or Plesk), and completed one-time migration engagements are excluded." },
+        new FaqItem { Id = "faq-10", Category = "Network & SLA", Question = "Is email hosting included in my VPS package?", Answer = "Yes. Because you receive full root access and dedicated IPv4 with custom rDNS/PTR support, you can run unlimited email domains and mailboxes using cPanel/Plesk/CyberPanel or dedicated mail stacks such as Mailcow, Postfix, and Dovecot." },
+        new FaqItem { Id = "faq-11", Category = "Network & SLA", Question = "Do you include protection from viruses and malware?", Answer = "Every VPS is protected at the network edge by 2.5 Tbps inline DDoS scrubbing. Inside your server, you can install ClamAV, Imunify360, or CSF/Fail2Ban—and our Fully Managed Server plans include proactive malware scanning, firewall hardening, and security patching." },
+        new FaqItem { Id = "faq-12", Category = "Root & Snapshots", Question = "Can I divide my VPS package and resell hosting to clients?", Answer = "Yes. With true KVM virtualization and full root access, you can install WHM/cPanel, Plesk, or DirectAdmin to partition your VPS into isolated customer hosting accounts and resell custom web hosting packages." },
+        new FaqItem { Id = "faq-13", Category = "Support & Billing", Question = "Who do I get in touch with if I need help?", Answer = "Our certified 24×7×365 support team is always ready to help. Submit a ticket anytime via support.celexsa.com, call us directly at +91 74016 66633, or reach out through our Contact page." }
     ];
 
     public static readonly List<FeatureItem> MgmtCareCards =
@@ -216,10 +229,12 @@ public static class VpsData
 
     public static readonly List<FeatureItem> MgmtWhoCards =
     [
-        new FeatureItem { Id = "w1", Title = "Founders Without Full-Time Ops", Description = "Ship features faster without hiring an in-house 24×7 infrastructure SRE team.", Icon = "rocket" },
-        new FeatureItem { Id = "w2", Title = "Agencies Hosting Client Sites", Description = "Keep dozens of WooCommerce, Laravel, and WordPress client stacks fast and secure.", Icon = "layout" },
-        new FeatureItem { Id = "w3", Title = "High-Traffic E-Commerce", Description = "Zero tolerance for checkout slowdowns or unpatched plugins during peak sales.", Icon = "shopping-bag" },
-        new FeatureItem { Id = "w4", Title = "Growing SaaS & Enterprise Apps", Description = "Offload database tuning, kernel patching, and compliance hardening for mission-critical VPS clusters.", Icon = "building" }
+        new FeatureItem { Id = "w1", Title = "Business owners", Description = "Business owners who have no in-house IT team and need reliable experts handling server operations.", Icon = "briefcase" },
+        new FeatureItem { Id = "w2", Title = "Online stores", Description = "Online stores that cannot afford downtime or sluggish checkouts during sales and festival rushes.", Icon = "shopping-bag" },
+        new FeatureItem { Id = "w3", Title = "Agencies & web developers", Description = "Agencies and web developers looking after many client sites who want to delegate backend server care.", Icon = "users" },
+        new FeatureItem { Id = "w4", Title = "Start-ups", Description = "Start-ups that want expert enterprise server administration without hiring a full-time in-house sysadmin.", Icon = "rocket" },
+        new FeatureItem { Id = "w5", Title = "Companies with external servers", Description = "Companies with servers elsewhere that want a reliable team to take over day-to-day care and maintenance.", Icon = "server" },
+        new FeatureItem { Id = "w6", Title = "Mission-Critical Databases", Description = "Companies running production databases requiring strict backup validation, tuning, and firewall isolation.", Icon = "database" }
     ];
 
     public static readonly List<FeatureItem> MgmtWhyCards =
@@ -257,10 +272,12 @@ public static class VpsData
 
     public static readonly List<MigrationRunbook> MigrationRunbooks =
     [
-        new MigrationRunbook { Badge = "Fast & Automated", DarkBadge = false, Title = "Same-Panel Migration", Description = "cPanel to cPanel, Plesk to Plesk, or DirectAdmin to DirectAdmin. Complete 1:1 replica of all settings, configurations, and emails." },
-        new MigrationRunbook { Badge = "Cost Optimization", DarkBadge = true, Title = "Panel to Pure LEMP", Description = "Move away from expensive panel license fees to lightning-fast native Nginx, CyberPanel, or HestiaCP with substantial performance gains." },
-        new MigrationRunbook { Badge = "Security Critical", DarkBadge = false, Title = "Legacy OS to Modern LTS", Description = "Replace end-of-life server builds with modern, hardened LTS VPS environments while keeping your applications and data clean." },
-        new MigrationRunbook { Badge = "High-Scale", DarkBadge = true, Title = "Multi-Tier Architecture", Description = "Deconstruct monolithic single servers into dedicated web frontends, MariaDB database backends, and Redis cache clusters." }
+        new MigrationRunbook { Badge = "Upgrade", DarkBadge = false, Title = "Shared hosting to KVM VPS", Description = "Ideal for sites that have outgrown shared hosting and need dedicated resources." },
+        new MigrationRunbook { Badge = "Transfer", DarkBadge = true, Title = "Another VPS to SuperVPSServers.com", Description = "Move from another provider, with your current host kept running until the switch." },
+        new MigrationRunbook { Badge = "Consolidate", DarkBadge = false, Title = "Dedicated server to KVM VPS", Description = "Modernize legacy physical servers onto isolated, high-speed NVMe KVM infrastructure." },
+        new MigrationRunbook { Badge = "Fast & Automated", DarkBadge = true, Title = "Same-Panel Migration", Description = "cPanel to cPanel, Plesk to Plesk, or DirectAdmin to DirectAdmin with complete 1:1 settings." },
+        new MigrationRunbook { Badge = "Cost Optimization", DarkBadge = false, Title = "Panel to Pure LEMP", Description = "Move away from expensive panel license fees to fast native NGINX, CyberPanel, or HestiaCP." },
+        new MigrationRunbook { Badge = "Internal Move", DarkBadge = true, Title = "Between SuperVPSServers.com plans", Description = "Moving to a bigger or different plan within our platform with zero data reconfiguration." }
     ];
 
     public static readonly List<MigrationStep> MigrationSteps =
@@ -305,7 +322,7 @@ public static class VpsData
     public static readonly List<ClientItem> IndianClients =
     [
         new ClientItem { Id = "tvs", Name = "TVS Motor", Group = "indian", ImagePath = "/images/clients/tvs.png", ImageAlt = "TVS Motor" },
-        new ClientItem { Id = "mercedes-benz", Name = "Mercedes-Benz", Group = "indian", ImagePath = "/images/clients/mercedes-benz.png", ImageAlt = "Mercedes-Benz" },
+        new ClientItem { Id = "mercedes-benz", Name = "Mercedes-Benz", Group = "indian", ImagePath = "/images/clients/mercedes-benz.png", ImageAlt = "Mercedes-Benz", DarkCard = true },
         new ClientItem { Id = "hyundai", Name = "Hyundai India", Group = "indian", ImagePath = "/images/clients/hyundai.png", ImageAlt = "Hyundai India" },
         new ClientItem { Id = "vestas-india", Name = "Vestas India", Group = "indian", ImagePath = "/images/clients/vestas-india.png", ImageAlt = "Vestas India" },
         new ClientItem { Id = "hindustan-motors", Name = "Hindustan Motors", Group = "indian", ImagePath = "/images/clients/hindustan-motors.png", ImageAlt = "Hindustan Motors" },
@@ -319,7 +336,7 @@ public static class VpsData
         new ClientItem { Id = "sunbeam-schools", Name = "Sunbeam Schools", Group = "indian", ImagePath = "/images/clients/sunbeam-schools.png", ImageAlt = "Sunbeam Schools" },
         new ClientItem { Id = "chettinad", Name = "Chettinad Group of Companies", Group = "indian", ImagePath = "/images/clients/chettinad.png", ImageAlt = "Chettinad Group of Companies" },
         new ClientItem { Id = "govt-tn", Name = "Government of Tamil Nadu", Group = "indian", ImagePath = "/images/clients/govt-tn.png", ImageAlt = "Government of Tamil Nadu" },
-        new ClientItem { Id = "tnpcb", Name = "TNPCB", Group = "indian" },
+        new ClientItem { Id = "tnpcb", Name = "TNPCB", Group = "indian", ImagePath = "/images/clients/tnpcb.png", ImageAlt = "TNPCB Tamil Nadu Pollution Control Board" },
         new ClientItem { Id = "anjappar", Name = "Anjappar", Group = "indian", ImagePath = "/images/clients/anjappar.png", ImageAlt = "Anjappar" },
         new ClientItem { Id = "sdb", Name = "SDB Since 1971", Group = "indian", ImagePath = "/images/clients/sdb.png", ImageAlt = "SDB Since 1971" }
     ];

@@ -17,10 +17,14 @@ public class VpsPlan
     public string Name { get; set; } = string.Empty;
     public string Tagline { get; set; } = string.Empty;
     public bool Featured { get; set; }
+    public decimal OriginalMonthlyInr { get; set; }
     public decimal MonthlyInr { get; set; }
     public decimal YearlyMonthlyInr { get; set; }
+    public decimal AnnualInr => MonthlyInr * 10;
+    public decimal OriginalMonthlyUsd { get; set; }
     public decimal MonthlyUsd { get; set; }
     public decimal YearlyMonthlyUsd { get; set; }
+    public decimal AnnualUsd => MonthlyUsd * 10;
     public VpsSpecs Specs { get; set; } = new();
     public List<string> Checklist { get; set; } = new();
 }
@@ -36,8 +40,10 @@ public class CalculatorPlan
     public string Ips { get; set; } = string.Empty;
     public decimal MonthlyInr { get; set; }
     public decimal YearlyMonthlyInr { get; set; }
+    public decimal AnnualInr => MonthlyInr * 10;
     public decimal MonthlyUsd { get; set; }
     public decimal YearlyMonthlyUsd { get; set; }
+    public decimal AnnualUsd => MonthlyUsd * 10;
 }
 
 public class FeatureItem

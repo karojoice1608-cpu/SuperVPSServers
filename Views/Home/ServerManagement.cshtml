@@ -17,7 +17,7 @@
                 <div class="sls-hero-ctas">
                     <a href="#management-plans" class="btn-sls-red">
                         @IconHelper.Svg("shield", 17)
-                        View Support Plans
+                        Get a Management Plan
                     </a>
                 </div>
 
@@ -41,8 +41,8 @@
                 </div>
             </div>
 
-            <div class="sls-subhero-visual">
-                <div class="sls-subhero-img-wrap">
+            <div class="sls-hero-frame">
+                <div class="sls-hero-visual">
                     <img
                         src="/images/vps-management-hero.jpg"
                         alt="24x7 Enterprise VPS Monitoring and Server Management"
@@ -59,11 +59,42 @@
                         </span>
                     </div>
                 </div>
-                <div class="sls-subhero-caption">
-                    <span>Kernel Patching, CSF Hardening &amp; Stack Tuning</span>
-                    <span class="font-mono" style="color: #93c5fd; font-weight: 600;">
-                        RHCSA / LPIC Certified
-                    </span>
+
+                <div class="sls-stepper-panel">
+                    <div class="sls-stepper-header">
+                        <div class="sls-stepper-header-left">
+                            <span class="sls-stepper-pill">HOW IT WORKS</span>
+                            <span class="sls-stepper-title">Get Started in Three Steps</span>
+                        </div>
+                        <span class="sls-stepper-tag">
+                            @IconHelper.Svg("shield-check", 13)
+                            Certified Engineers
+                        </span>
+                    </div>
+
+                    <div class="sls-stepper-grid">
+                        <a href="#management-form" class="sls-stepper-item">
+                            <span class="sls-stepper-num">1</span>
+                            <div>
+                                <h3>Audit &amp; Secure</h3>
+                                <p>Check setup &amp; fix weak points</p>
+                            </div>
+                        </a>
+                        <a href="#management-plans" class="sls-stepper-item">
+                            <span class="sls-stepper-num">2</span>
+                            <div>
+                                <h3>Daily Care</h3>
+                                <p>Updates &amp; 24×7 monitoring</p>
+                            </div>
+                        </a>
+                        <a href="/Contact" class="sls-stepper-item">
+                            <span class="sls-stepper-num">3</span>
+                            <div>
+                                <h3>Direct Support</h3>
+                                <p>24×7 engineer response</p>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -84,46 +115,54 @@
                     slowdowns, log growth, backup verification, and sudden traffic spikes can pull your
                     developers away from shipping product.
                 </p>
-                <p style="color: var(--sls-body); margin: 0;">
+                <p style="color: var(--sls-body); margin-bottom: 1.75rem;">
                     At SuperVPSServers.com, our certified sysadmins take over day-to-day server
                     operations. We harden, patch, tune, monitor, and recover your VPS nodes 24×7—whether
                     hosted on our KVM infrastructure or external cloud providers—while you keep full
                     root ownership.
                 </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                    <a href="#management-plans" class="btn-sls-red">
+                        View Support Levels @IconHelper.Svg("arrow-right", 16)
+                    </a>
+                    <a href="#management-form" class="btn-sls-outline">Request Free Audit</a>
+                </div>
             </div>
 
-            <div class="sls-card-grid-2">
-                <div class="sls-feature-card">
-                    <div class="sls-icon-box">@IconHelper.Svg("activity")</div>
-                    <h4>24×7 Proactive Monitoring</h4>
-                    <p>
-                        1-minute synthetic checks, CPU/RAM alerts, and immediate human triage before end
-                        users ever notice an issue.
-                    </p>
+            <div class="sls-side-summary-card">
+                <div class="sls-side-summary-head">
+                    @IconHelper.Svg("check-circle-2", 20)
+                    <h3>With SuperVPSServers.com Management</h3>
                 </div>
-                <div class="sls-feature-card">
-                    <div class="sls-icon-box">@IconHelper.Svg("shield")</div>
-                    <h4>Kernel &amp; CVE Patching</h4>
-                    <p>
-                        Continuous OS and package vulnerability updates applied safely with pre-patch KVM
-                        rollback snapshots.
-                    </p>
-                </div>
-                <div class="sls-feature-card">
-                    <div class="sls-icon-box">@IconHelper.Svg("cpu")</div>
-                    <h4>Web &amp; Database Tuning</h4>
-                    <p>
-                        Custom NGINX, Apache, PHP-FPM, MySQL, PostgreSQL, and Redis optimization for
-                        high-concurrency traffic.
-                    </p>
-                </div>
-                <div class="sls-feature-card">
-                    <div class="sls-icon-box">@IconHelper.Svg("hard-drive")</div>
-                    <h4>Verified Backups &amp; Recovery</h4>
-                    <p>
-                        Encrypted off-node backups paired with periodic restore testing so disaster
-                        recovery never fails.
-                    </p>
+                <div class="sls-side-summary-list">
+                    <div class="sls-side-summary-item">
+                        <span class="sls-side-summary-icon">@IconHelper.Svg("activity", 20)</span>
+                        <div>
+                            <h4>24×7 Proactive Monitoring</h4>
+                            <p>1-minute synthetic checks, CPU/RAM alerts, and immediate human triage before end users ever notice an issue.</p>
+                        </div>
+                    </div>
+                    <div class="sls-side-summary-item">
+                        <span class="sls-side-summary-icon">@IconHelper.Svg("shield", 20)</span>
+                        <div>
+                            <h4>Kernel &amp; CVE Patching</h4>
+                            <p>Continuous OS and package vulnerability updates applied safely with pre-patch KVM rollback snapshots.</p>
+                        </div>
+                    </div>
+                    <div class="sls-side-summary-item">
+                        <span class="sls-side-summary-icon">@IconHelper.Svg("cpu", 20)</span>
+                        <div>
+                            <h4>Web &amp; Database Tuning</h4>
+                            <p>Custom NGINX, Apache, PHP-FPM, MySQL, PostgreSQL, and Redis optimization for high-concurrency traffic.</p>
+                        </div>
+                    </div>
+                    <div class="sls-side-summary-item">
+                        <span class="sls-side-summary-icon">@IconHelper.Svg("hard-drive", 20)</span>
+                        <div>
+                            <h4>Verified Backups &amp; Recovery</h4>
+                            <p>Encrypted off-node backups paired with periodic restore testing so disaster recovery never fails.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -140,8 +179,8 @@
         <div class="sls-card-grid-3">
             @foreach (var card in Model.CareCards)
             {
-                <div class="sls-feature-card">
-                    <div class="sls-icon-box">@IconHelper.Svg(card.Icon)</div>
+                <div class="sls-care-minimal-card">
+                    <div class="sls-care-minimal-icon">@IconHelper.Svg(card.Icon, 24, strokeWidth: 2)</div>
                     <h4>@card.Title</h4>
                     <p>@card.Description</p>
                 </div>
@@ -273,107 +312,37 @@
     </div>
 </section>
 
-<!-- Self-Managed vs Managed Comparison -->
-<section id="self-vs-managed" class="section-blush">
+<!-- Who Is It For? / Why Choose Us? Tabs -->
+<section class="section-blush" data-tabs-group="mgmt-audience">
     <div class="sls-container">
-        <div class="section-header">
-            <span class="eyebrow-pill">COMPARISON</span>
-            <h2 class="section-title">Self-Managed or Managed? Pick What Suits You</h2>
-            <p class="section-subtitle">
-                Compare managing production VPS servers internally versus partnering with our
-                certified 24×7 engineering team.
-            </p>
-        </div>
-        <div class="sls-table-wrap">
-            <table class="sls-comp-table">
-                <thead>
-                    <tr>
-                        <th style="width: 35%;">Responsibility Area</th>
-                        <th style="width: 32%;">Self-Managed (Unmanaged)</th>
-                        <th class="col-vps" style="width: 33%;">SuperVPSServers Managed</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="col-feature">OS Setup &amp; LEMP/LAMP Stack</td>
-                        <td>You execute all manual shell commands and troubleshooting</td>
-                        <td class="col-vps">
-                            <span class="sls-check-inline">
-                                @IconHelper.Svg("check-circle-2", 17)
-                                <span>Turnkey setup tuned for your application</span>
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="col-feature">Kernel Security &amp; CVE Updates</td>
-                        <td>You track security advisories and run terminal patches</td>
-                        <td class="col-vps">
-                            <span class="sls-check-inline">
-                                @IconHelper.Svg("check-circle-2", 17)
-                                <span>Proactive testing and zero-day patching</span>
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="col-feature">3 AM Outage Alert Triaging</td>
-                        <td>Your team wakes up to investigate alarms and downtime</td>
-                        <td class="col-vps">
-                            <span class="sls-check-inline">
-                                @IconHelper.Svg("check-circle-2", 17)
-                                <span>Our 24×7 NOC handles it before you notice</span>
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="col-feature">Database Query Tuning</td>
-                        <td>Requires hiring expensive external DBAs</td>
-                        <td class="col-vps">
-                            <span class="sls-check-inline">
-                                @IconHelper.Svg("check-circle-2", 17)
-                                <span>Included slow-query profiling &amp; indexing advice</span>
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="col-feature">Disaster Recovery Drills</td>
-                        <td>Often neglected until data loss occurs</td>
-                        <td class="col-vps">
-                            <span class="sls-check-inline">
-                                @IconHelper.Svg("check-circle-2", 17)
-                                <span>Automated snapshots + periodic restoration tests</span>
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="col-feature">Monthly Cost Equivalent</td>
-                        <td><span data-money data-inr="60000" data-usd="720">₹60,000</span>+ / mo for full-time internal sysadmin</td>
-                        <td class="col-vps">
-                            <span class="sls-accent-text">
-                                From only <span data-money data-inr="1499" data-usd="18">₹1,499</span> / mo
-                            </span>
-                            (Fraction of the cost)
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-<!-- Who Is It For / Why Choose Us Tabs -->
-<section class="section-white" data-tabs-group="mgmt-audience">
-    <div class="sls-container">
-        <div class="sls-pill-tabs">
-            <button type="button" class="sls-pill-tab active" data-tab-btn="who">Who Is It For?</button>
-            <button type="button" class="sls-pill-tab" data-tab-btn="why">Why Choose Us?</button>
+        <div class="sls-mig-dark-tabs-wrap" style="margin-bottom: 2.5rem;">
+            <div class="sls-mig-dark-tabs" role="tablist" aria-label="Audience and Advantages">
+                <button type="button" role="tab" aria-selected="true" class="sls-mig-dark-tab active" data-tab-btn="who">
+                    @IconHelper.Svg("users", 16)
+                    Who Is It For?
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="sls-mig-dark-tab" data-tab-btn="why">
+                    @IconHelper.Svg("shield-check", 16)
+                    Why Choose Us?
+                </button>
+            </div>
         </div>
 
         <div data-tab-panel="who">
-            <div class="sls-card-grid-4">
+            <div class="section-header">
+                <span class="sls-pill-tab active sls-pill-badge">IDEAL AUDIENCE</span>
+                <h2 class="section-title">Who Is Server Management For?</h2>
+                <p class="section-subtitle">
+                    Designed for businesses, agencies, and teams that need rock-solid uptime without
+                    managing servers themselves.
+                </p>
+            </div>
+
+            <div class="sls-card-grid-3">
                 @foreach (var item in Model.WhoCards)
                 {
-                    <div class="sls-feature-card">
-                        <div class="sls-icon-box">@IconHelper.Svg(item.Icon)</div>
+                    <div class="sls-care-minimal-card">
+                        <div class="sls-care-minimal-icon">@IconHelper.Svg(item.Icon, 24, strokeWidth: 2)</div>
                         <h4>@item.Title</h4>
                         <p>@item.Description</p>
                     </div>
@@ -382,16 +351,187 @@
         </div>
 
         <div data-tab-panel="why" style="display: none;">
+            <div class="section-header">
+                <span class="sls-pill-tab active sls-pill-badge">OUR ADVANTAGE</span>
+                <h2 class="section-title">Why Choose SuperVPSServers?</h2>
+                <p class="section-subtitle">
+                    Certified engineers, proactive safeguards, and transparent operations built for
+                    mission-critical KVM VPS workloads.
+                </p>
+            </div>
+
             <div class="sls-card-grid-4">
                 @foreach (var item in Model.WhyCards)
                 {
-                    <div class="sls-feature-card">
-                        <div class="sls-icon-box">@IconHelper.Svg(item.Icon)</div>
+                    <div class="sls-care-minimal-card">
+                        <div class="sls-care-minimal-icon">@IconHelper.Svg(item.Icon, 24, strokeWidth: 2)</div>
                         <h4>@item.Title</h4>
                         <p>@item.Description</p>
                     </div>
                 }
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- Self-Managed vs Managed Comparison -->
+<section id="self-vs-managed" class="section-white">
+    <div class="sls-container">
+        <div class="section-header">
+            <span class="sls-pill-tab active sls-pill-badge">COMPARISON</span>
+            <h2 class="section-title">Self-Managed or Managed? Pick What Suits You</h2>
+            <p class="section-subtitle">
+                Compare managing production VPS servers internally versus partnering with our
+                certified 24×7 engineering team.
+            </p>
+        </div>
+        <div class="sls-mig-types-wrap">
+            <table class="sls-mig-types-table sls-mig-types-table--mgmt">
+                <thead>
+                    <tr>
+                        <th style="width: 26%;">Criteria</th>
+                        <th style="width: 37%;">
+                            <span class="sls-mig-th-label">
+                                @IconHelper.Svg("sliders-horizontal", 16)
+                                Self-managed server
+                            </span>
+                        </th>
+                        <th style="width: 37%;">
+                            <span class="sls-mig-th-label">
+                                @IconHelper.Svg("shield-check", 16)
+                                Fully managed server
+                            </span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Who manages the server</td>
+                        <td>You or your in-house administrator</td>
+                        <td>Provider&rsquo;s certified server management engineers</td>
+                    </tr>
+                    <tr>
+                        <td>Initial server setup &amp; deployment</td>
+                        <td>Configured entirely by you or your technical team</td>
+                        <td>Setup, stack configuration, and initial hardening handled by provider</td>
+                    </tr>
+                    <tr>
+                        <td>Operating system choice &amp; reinstall</td>
+                        <td>You choose and rebuild the OS from standard VPS templates</td>
+                        <td>Provider assists with OS selection, template setup, rebuilds, and reinstall</td>
+                    </tr>
+                    <tr>
+                        <td>OS updates, patches &amp; licence management</td>
+                        <td>You identify, test, and apply updates; manage licences manually</td>
+                        <td>Provider schedules, tests, and applies OS patches; handles licence activation</td>
+                    </tr>
+                    <tr>
+                        <td>Control panel management (cPanel / Plesk)</td>
+                        <td>Optional; you install, configure, license, and maintain the control panel</td>
+                        <td>Installed, secured, optimized, and maintained by the provider</td>
+                    </tr>
+                    <tr>
+                        <td>Software runtimes (PHP, Python, MySQL, Node.js)</td>
+                        <td>You install, configure, upgrade, and test required runtimes and modules</td>
+                        <td>Provider configures and upgrades supported runtime versions within service scope</td>
+                    </tr>
+                    <tr>
+                        <td>Resizing CPU, RAM &amp; storage (VPS scaling)</td>
+                        <td>You monitor, trigger, resize, and test resource upgrades from the dashboard</td>
+                        <td>Provider reviews resource trends, advises on sizing, and applies upgrades</td>
+                    </tr>
+                    <tr>
+                        <td>Failover &amp; high availability</td>
+                        <td>Automated snapshot recovery; you configure and verify application redundancy</td>
+                        <td>Provider actively monitors node events and verifies that services restart correctly</td>
+                    </tr>
+                    <tr>
+                        <td>Snapshots, backups &amp; image archives</td>
+                        <td>You schedule, verify, create, and delete VPS snapshots and backup sets</td>
+                        <td>Provider configures, schedules, and manages backup policies included in plan</td>
+                    </tr>
+                    <tr>
+                        <td>Firewall configuration &amp; DDoS protection</td>
+                        <td>Platform-level DDoS protection; you write and maintain local firewall rules</td>
+                        <td>Provider tunes firewall policies, reviews attack patterns, and adapts defenses</td>
+                    </tr>
+                    <tr>
+                        <td>Security hardening &amp; malware scanning</td>
+                        <td>You run periodic scans, apply hardening standards, and clean up threats</td>
+                        <td>Provider executes scheduled malware scans, audits security, and cleans covered threats</td>
+                    </tr>
+                    <tr>
+                        <td>SSL certificates &amp; DNS management</td>
+                        <td>You generate CSRs, install certificates, track renewals, and edit DNS</td>
+                        <td>Provider provisions, installs, and renews SSL certificates; assists with server DNS</td>
+                    </tr>
+                    <tr>
+                        <td>Email server (SMTP, spam &amp; virus filters)</td>
+                        <td>You configure mail daemons, SPF/DKIM/DMARC records, and spam filters</td>
+                        <td>Provider configures, monitors, and optimizes mail transport and filtering services</td>
+                    </tr>
+                    <tr>
+                        <td>Server health &amp; resource monitoring</td>
+                        <td>You deploy your own monitoring agents, track metrics, and review alerts</td>
+                        <td>24×7 proactive monitoring of server availability, disk space, CPU, and memory</td>
+                    </tr>
+                    <tr>
+                        <td>Troubleshooting &amp; incident investigation</td>
+                        <td>You diagnose and resolve server-side errors, crashed daemons, and slowdowns</td>
+                        <td>Provider investigates and resolves covered server-level and OS-level incidents</td>
+                    </tr>
+                    <tr>
+                        <td>Downtime response &amp; emergency recovery</td>
+                        <td>You coordinate internal diagnosis, restart services, and handle recovery</td>
+                        <td>Provider responds immediately to covered outages according to service SLA</td>
+                    </tr>
+                    <tr>
+                        <td>Server migration assistance</td>
+                        <td>You migrate websites, databases, and emails manually or request migration</td>
+                        <td>Provider assists with or executes full data migration and testing before cutover</td>
+                    </tr>
+                    <tr>
+                        <td>Application code management</td>
+                        <td>You maintain and debug your custom applications, scripts, and code</td>
+                        <td>Application code remains customer-owned; server environment is tuned for it</td>
+                    </tr>
+                    <tr>
+                        <td>Root / administrator access</td>
+                        <td>Full, unrestricted SSH root &amp; HTML5 VNC access provided</td>
+                        <td>Shared or coordinated administrative access based on service scope</td>
+                    </tr>
+                    <tr>
+                        <td>Support coverage &amp; response time</td>
+                        <td>24×7 support for VPS platform, network, and hardware issues</td>
+                        <td>24×7 server-level engineering support with guaranteed alert response times</td>
+                    </tr>
+                    <tr>
+                        <td>Hardware &amp; network SLA</td>
+                        <td>99.99% hypervisor and network uptime SLA</td>
+                        <td>99.99% platform SLA plus guaranteed response commitments for server alerts</td>
+                    </tr>
+                    <tr>
+                        <td>Scope exclusions (What is not covered)</td>
+                        <td>All server OS, security, and software maintenance outside core hardware</td>
+                        <td>Custom code fixes, third-party software bugs, and recovery without backups</td>
+                    </tr>
+                    <tr>
+                        <td>Time spent on server administration</td>
+                        <td>Regular time needed for routine maintenance, patching, and issue handling</td>
+                        <td>Reduced day-to-day server administration effort</td>
+                    </tr>
+                    <tr>
+                        <td>Technical expertise required</td>
+                        <td>Requires in-house server administration skills</td>
+                        <td>Minimal in-house server administration knowledge required</td>
+                    </tr>
+                    <tr>
+                        <td>Best suited for</td>
+                        <td>Developers, DevOps, and IT teams with server management capability</td>
+                        <td>Businesses wanting to focus on core operations without managing infrastructure</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </section>

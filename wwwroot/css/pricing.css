@@ -125,11 +125,13 @@
 }
 
 .sls-plan-name {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
   color: var(--sls-heading);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.65rem;
 }
 
 .sls-plan-tagline {
@@ -144,6 +146,35 @@
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--sls-border-crimson-soft);
   margin-bottom: 1.25rem;
+}
+
+.sls-plan-strike-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.sls-plan-strike-price {
+  font-family: var(--sls-font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.sls-plan-off-pill {
+  display: inline-block;
+  font-family: var(--sls-font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: var(--sls-red-light);
+  color: var(--sls-red-hover);
+  border: 1px solid var(--sls-red-border);
 }
 
 .sls-plan-price-main {
@@ -246,6 +277,62 @@
   margin-top: 2px;
 }
 
+/* Custom Configuration Quote Banner */
+.sls-custom-quote-section {
+  background-color: var(--sls-soft-grey);
+  padding: 0 0 4.75rem;
+}
+
+.sls-custom-quote-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: linear-gradient(125deg, #0b1224 0%, #111c38 58%, #16254a 100%);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  border-radius: 20px;
+  padding: 2.35rem 2.75rem;
+  box-shadow: 0 18px 42px rgba(8, 11, 20, 0.22);
+}
+
+.sls-custom-quote-content {
+  max-width: 720px;
+}
+
+.sls-custom-quote-eyebrow {
+  display: inline-block;
+  font-family: var(--sls-font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  margin-bottom: 0.45rem;
+}
+
+.sls-custom-quote-title {
+  font-family: var(--sls-font-heading);
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0 0 0.55rem;
+}
+
+.sls-custom-quote-desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.sls-custom-quote-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.88rem 1.85rem;
+  box-shadow: 0 0 26px rgba(59, 130, 246, 0.48), var(--sls-shadow-btn);
+}
+
 @media (max-width: 1024px) {
   .sls-pricing-grid {
     grid-template-columns: 1fr;
@@ -254,5 +341,20 @@
   }
   .sls-benefit-strip {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sls-custom-quote-section {
+    padding: 0 0 3.5rem;
+  }
+  .sls-custom-quote-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.85rem 1.5rem;
+    gap: 1.35rem;
+  }
+  .sls-custom-quote-btn {
+    width: 100%;
   }
 }

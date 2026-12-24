@@ -3,8 +3,10 @@
 @using System.Text.Json
 @{
     var topPlan = Model.VpsPlans.Last();
-    var topSaveInr = (topPlan.MonthlyInr - topPlan.YearlyMonthlyInr) * 12;
-    var topSaveUsd = (topPlan.MonthlyUsd - topPlan.YearlyMonthlyUsd) * 12;
+    var topMonthSaveInr = topPlan.OriginalMonthlyInr - topPlan.MonthlyInr;
+    var topMonthSaveUsd = topPlan.OriginalMonthlyUsd - topPlan.MonthlyUsd;
+    var topYearSaveInr = (topPlan.OriginalMonthlyInr * 10) - topPlan.AnnualInr;
+    var topYearSaveUsd = (topPlan.OriginalMonthlyUsd * 10) - topPlan.AnnualUsd;
     var calcJson = JsonSerializer.Serialize(Model.CalculatorPlans, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
 }
 
@@ -114,11 +116,11 @@
     </div>
 </section>
 
-<!-- 2. Architecture Section -->
+<!-- 2. Key Benefits Section -->
 <section id="vps-capabilities" class="section-white">
     <div class="sls-container">
         <div class="section-header">
-            <span class="eyebrow-pill">KVM VPS ARCHITECTURE</span>
+            <span class="sls-pill-tab active sls-pill-badge">Key Benefits</span>
             <h2 class="section-title">Everything You Need in a Powerful KVM VPS Server</h2>
             <p class="section-subtitle">
                 Engineered on enterprise AMD EPYC hypervisors, Gen4 NVMe RAID-10 storage, and
@@ -126,18 +128,12 @@
             </p>
         </div>
 
-        <div class="sls-pill-tabs" role="tablist" aria-label="VPS Architecture Details">
-            <button type="button" role="tab" aria-selected="true" class="sls-pill-tab active">
-                Key Features &amp; Benefits
-            </button>
-        </div>
-
-        <div class="sls-card-grid-4">
+        <div class="sls-card-grid-3">
             @foreach (var item in Model.KeyFeatures)
             {
                 <div class="sls-feature-card">
                     <div class="sls-icon-box">
-                        @IconHelper.Svg(item.Icon)
+                        @IconHelper.Svg(item.Icon, strokeWidth: 2.3)
                     </div>
                     <h4>@item.Title</h4>
                     <p>@item.Description</p>
@@ -151,7 +147,7 @@
 <section id="vps-plans" class="section-blush" data-pricing-section>
     <div class="sls-container">
         <div class="section-header">
-            <span class="eyebrow-pill">VPS SERVER LINEUP</span>
+            <span class="eyebrow-pill">VPS Plans and Pricing</span>
             <h2 class="section-title">Pre-Configured Enterprise KVM VPS Servers</h2>
             <p class="section-subtitle">
                 Transparent pricing with true KVM virtualization, Gen4 NVMe RAID-10 storage, and zero
@@ -166,50 +162,63 @@
                 </button>
                 <button type="button" class="sls-billing-btn" data-pricing-billing="yearly">
                     Yearly
-                    <span class="sls-save-pill">Save 17% (2 Months Free)</span>
                 </button>
             </div>
         </div>
 
-        <div class="sls-benefit-strip">
+        <div class="sls-benefit-strip" data-benefit-strip>
             <div class="sls-benefit-card">
                 @IconHelper.Svg("gift", 18)
-                <span>Pay for 10 months, use for 12 (2 Months Free)</span>
+                <span data-benefit-text-1 data-monthly="Flexible month-to-month billing" data-yearly="Pay for 10 months, use for 12 (2 Months Free)">Flexible month-to-month billing</span>
             </div>
             <div class="sls-benefit-card">
                 @IconHelper.Svg("calendar-check-2", 18)
                 <span>
-                    Save up to <span data-money data-inr="@topSaveInr.ToString(CultureInfo.InvariantCulture)" data-usd="@topSaveUsd.ToString(CultureInfo.InvariantCulture)">₹@topSaveInr.ToString("N0", new CultureInfo("en-IN"))</span> on @topPlan.Name
+                    Save up to <span
+                        data-benefit-save
+                        data-money
+                        data-inr="@topMonthSaveInr.ToString(CultureInfo.InvariantCulture)"
+                        data-usd="@topMonthSaveUsd.ToString(CultureInfo.InvariantCulture)"
+                        data-monthly-inr="@topMonthSaveInr.ToString(CultureInfo.InvariantCulture)"
+                        data-monthly-usd="@topMonthSaveUsd.ToString(CultureInfo.InvariantCulture)"
+                        data-yearly-inr="@topYearSaveInr.ToString(CultureInfo.InvariantCulture)"
+                        data-yearly-usd="@topYearSaveUsd.ToString(CultureInfo.InvariantCulture)"
+                    >@MoneyHelper.Inr(topMonthSaveInr)</span><span data-benefit-period>/mo</span> on @topPlan.Name
                 </span>
             </div>
             <div class="sls-benefit-card">
                 @IconHelper.Svg("lock", 18)
-                <span>Lock in your price for a full year</span>
+                <span data-benefit-text-3 data-monthly="Scale or cancel anytime — no lock-in" data-yearly="Lock in your price for a full year">Scale or cancel anytime — no lock-in</span>
             </div>
         </div>
 
         <div class="sls-pricing-grid">
             @foreach (var plan in Model.VpsPlans)
             {
-                var yearlyTotalInr = plan.YearlyMonthlyInr * 12;
-                var fullYearlyInr = plan.MonthlyInr * 12;
-                var savingsInr = fullYearlyInr - yearlyTotalInr;
-
-                var yearlyTotalUsd = plan.YearlyMonthlyUsd * 12;
-                var fullYearlyUsd = plan.MonthlyUsd * 12;
-                var savingsUsd = fullYearlyUsd - yearlyTotalUsd;
+                var origYearlyInr = plan.OriginalMonthlyInr * 10;
+                var origYearlyUsd = plan.OriginalMonthlyUsd * 10;
 
                 var specsBase = $"{plan.Name} ({plan.Specs.Cpu}, {plan.Specs.Ram}, {plan.Specs.Storage}, {plan.Specs.Bandwidth}, {plan.Specs.Ips}";
                 var initialSpecs = $"{specsBase}, Monthly)";
-                var initialHref = $"/Contact?service=VPS&specs={Uri.EscapeDataString(initialSpecs)}&price={plan.MonthlyInr.ToString(CultureInfo.InvariantCulture)}&currency=INR";
+                var initialHref = $"/Contact?service=VPS&specs={Uri.EscapeDataString(initialSpecs)}&price={plan.MonthlyInr.ToString(CultureInfo.InvariantCulture)}&currency=INR&billing=monthly#contact-form";
+
+                var initialOffPct = plan.OriginalMonthlyInr > 0
+                    ? (int)Math.Round((double)((plan.OriginalMonthlyInr - plan.MonthlyInr) / plan.OriginalMonthlyInr * 100))
+                    : 0;
 
                 <div
                     class="sls-pricing-card @(plan.Featured ? "featured" : "")"
                     data-plan-card
+                    data-orig-monthly-inr="@plan.OriginalMonthlyInr.ToString(CultureInfo.InvariantCulture)"
+                    data-orig-monthly-usd="@plan.OriginalMonthlyUsd.ToString(CultureInfo.InvariantCulture)"
+                    data-orig-annual-inr="@origYearlyInr.ToString(CultureInfo.InvariantCulture)"
+                    data-orig-annual-usd="@origYearlyUsd.ToString(CultureInfo.InvariantCulture)"
                     data-monthly-inr="@plan.MonthlyInr.ToString(CultureInfo.InvariantCulture)"
                     data-yearly-inr="@plan.YearlyMonthlyInr.ToString(CultureInfo.InvariantCulture)"
+                    data-annual-inr="@plan.AnnualInr.ToString(CultureInfo.InvariantCulture)"
                     data-monthly-usd="@plan.MonthlyUsd.ToString(CultureInfo.InvariantCulture)"
                     data-yearly-usd="@plan.YearlyMonthlyUsd.ToString(CultureInfo.InvariantCulture)"
+                    data-annual-usd="@plan.AnnualUsd.ToString(CultureInfo.InvariantCulture)"
                     data-specs-base="@specsBase"
                 >
                     @if (plan.Featured)
@@ -221,6 +230,16 @@
                     <p class="sls-plan-tagline">@plan.Tagline</p>
 
                     <div class="sls-plan-price-block">
+                        <div class="sls-plan-strike-row">
+                            <span
+                                class="sls-plan-strike-price"
+                                data-plan-strike
+                                data-money
+                                data-inr="@plan.OriginalMonthlyInr.ToString(CultureInfo.InvariantCulture)"
+                                data-usd="@plan.OriginalMonthlyUsd.ToString(CultureInfo.InvariantCulture)"
+                            >@MoneyHelper.Inr(plan.OriginalMonthlyInr)</span>
+                            <span class="sls-plan-off-pill" data-plan-off-badge>SAVE @initialOffPct%</span>
+                        </div>
                         <div class="sls-plan-price-main">
                             <span
                                 class="sls-plan-amount"
@@ -228,24 +247,14 @@
                                 data-money
                                 data-inr="@plan.MonthlyInr.ToString(CultureInfo.InvariantCulture)"
                                 data-usd="@plan.MonthlyUsd.ToString(CultureInfo.InvariantCulture)"
-                            >₹@plan.MonthlyInr.ToString("N0", new CultureInfo("en-IN"))</span>
-                            <span class="sls-plan-period">/ month</span>
+                            >@MoneyHelper.Inr(plan.MonthlyInr)</span>
+                            <span class="sls-plan-period" data-plan-period>/ month</span>
                         </div>
 
                         <div data-plan-note-monthly>
                             <div class="sls-plan-yearly-note">
-                                Billed monthly &bull; Switch to Yearly for 17% off
+                                Billed monthly &bull; Switch to Yearly for 20% off
                             </div>
-                        </div>
-
-                        <div data-plan-note-yearly style="display: none;">
-                            <div class="sls-plan-yearly-note">
-                                Billed <span data-money data-inr="@yearlyTotalInr.ToString(CultureInfo.InvariantCulture)" data-usd="@yearlyTotalUsd.ToString(CultureInfo.InvariantCulture)">₹@yearlyTotalInr.ToString("N0", new CultureInfo("en-IN"))</span> / year
-                                <span class="sls-strike">(<span data-money data-inr="@fullYearlyInr.ToString(CultureInfo.InvariantCulture)" data-usd="@fullYearlyUsd.ToString(CultureInfo.InvariantCulture)">₹@fullYearlyInr.ToString("N0", new CultureInfo("en-IN"))</span>)</span>
-                            </div>
-                            <span class="sls-plan-savings-pill">
-                                Save <span data-money data-inr="@savingsInr.ToString(CultureInfo.InvariantCulture)" data-usd="@savingsUsd.ToString(CultureInfo.InvariantCulture)">₹@savingsInr.ToString("N0", new CultureInfo("en-IN"))</span> — 2 months free (17% off)
-                            </span>
                         </div>
                     </div>
 
@@ -292,13 +301,33 @@
     </div>
 </section>
 
+<!-- 3b. Custom Configuration Quote Banner -->
+<section id="custom-quote" class="sls-custom-quote-section">
+    <div class="sls-container">
+        <div class="sls-custom-quote-card">
+            <div class="sls-custom-quote-content">
+                <span class="sls-custom-quote-eyebrow">CUSTOM CONFIGURATION</span>
+                <h3 class="sls-custom-quote-title">Need more than a standard plan?</h3>
+                <p class="sls-custom-quote-desc">
+                    If your requirements exceed our standard packages, contact our team to discuss a
+                    suitable configuration.
+                </p>
+            </div>
+            <a href="#calculator" class="btn-sls-red sls-custom-quote-btn">
+                @IconHelper.Svg("sliders-horizontal", 17)
+                Calculate Custom Price
+            </a>
+        </div>
+    </div>
+</section>
+
 <!-- 4. Interactive Calculator Section -->
 <section id="calculator" class="section-white" data-calculator-section>
     <script type="application/json" id="calculatorPlansData">@Html.Raw(calcJson)</script>
     @{
         var firstCalc = Model.CalculatorPlans[0];
         var firstSpecsText = $"{firstCalc.Name} ({firstCalc.Cpu}, {firstCalc.Ram} RAM, {firstCalc.Storage} NVMe, {firstCalc.Bandwidth} Bandwidth, {firstCalc.Ips} IP, Monthly)";
-        var firstCalcHref = $"/Contact?service=VPS&specs={Uri.EscapeDataString(firstSpecsText)}&price={firstCalc.MonthlyInr.ToString(CultureInfo.InvariantCulture)}&currency=INR";
+        var firstCalcHref = $"/Contact?service=VPS&specs={Uri.EscapeDataString(firstSpecsText)}&price={firstCalc.MonthlyInr.ToString(CultureInfo.InvariantCulture)}&currency=INR&billing=monthly#contact-form";
     }
     <div class="sls-container">
         <div class="section-header">
@@ -317,7 +346,6 @@
                 </button>
                 <button type="button" class="sls-billing-btn" data-calc-billing="yearly">
                     Yearly Billing
-                    <span class="sls-save-pill">Save 17% (2 Months Free)</span>
                 </button>
             </div>
         </div>
@@ -397,17 +425,9 @@
                     <span class="sls-calc-tag" id="calcSummaryTag">@firstCalc.Name &bull; KVM NVMe VPS</span>
                     <span class="sls-calc-eyebrow">ESTIMATED INVESTMENT</span>
                     <div class="sls-calc-price-row">
-                        <span class="sls-calc-price" id="calcPrice">₹@firstCalc.MonthlyInr.ToString("N0", new CultureInfo("en-IN"))</span>
-                        <span class="sls-calc-unit">/ month</span>
+                        <span class="sls-calc-price" id="calcPrice">@MoneyHelper.Inr(firstCalc.MonthlyInr)</span>
+                        <span class="sls-calc-unit" id="calcUnit">/ month</span>
                     </div>
-
-                    <div class="sls-calc-yearly-pill" id="calcYearlyPill" style="display: none;"></div>
-
-                    <p class="sls-calc-desc" id="calcSummaryDesc">
-                        @firstCalc.Cpu, @firstCalc.Ram RAM, @firstCalc.Storage NVMe storage,
-                        @firstCalc.Bandwidth transfer, and @firstCalc.Ips dedicated IP with full root
-                        SSH &amp; HTML5 VNC rescue console.
-                    </p>
 
                     <a href="@firstCalcHref" id="calcCta" class="btn-sls-red" style="width: 100%;">
                         Start with This Plan @IconHelper.Svg("arrow-right", 16)
@@ -866,17 +886,7 @@
                                     title="@client.Name"
                                     aria-hidden="@(pass == 1 ? "true" : "false")"
                                 >
-                                    @if (client.Id == "tnpcb")
-                                    {
-                                        <svg viewBox="0 0 180 72" class="sls-client-svg" role="img" aria-label="TNPCB Tamil Nadu Pollution Control Board">
-                                            <circle cx="34" cy="34" r="16" fill="none" stroke="#1E40AF" stroke-width="2.5" />
-                                            <ellipse cx="34" cy="34" rx="7" ry="16" fill="none" stroke="#1E40AF" stroke-width="1.6" />
-                                            <line x1="18" y1="34" x2="50" y2="34" stroke="#1E40AF" stroke-width="1.6" />
-                                            <text x="58" y="35" font-family="Poppins, Arial, sans-serif" font-size="20" font-weight="800" fill="#1E3A8A">TNPCB</text>
-                                            <text x="58" y="49" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="700" fill="#334155">Tamil Nadu Pollution Control Board</text>
-                                        </svg>
-                                    }
-                                    else if (!string.IsNullOrEmpty(client.ImagePath))
+                                    @if (!string.IsNullOrEmpty(client.ImagePath))
                                     {
                                         <img src="@client.ImagePath" alt="@client.ImageAlt" class="sls-client-img" loading="lazy" />
                                     }

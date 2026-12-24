@@ -22,27 +22,27 @@
                     Please do not send server passwords.
                 </p>
 
-                <div style="display: flex; flex-direction: column; gap: 0.72rem; margin-bottom: 1.75rem;">
+                <div class="sls-hero-ctas">
+                    <a href="https://support.celexsa.com/" target="_blank" rel="noreferrer" class="btn-sls-red">
+                        @IconHelper.Svg("headphones", 17)
+                        24/7 Support
+                        @IconHelper.Svg("arrow-right", 16)
+                    </a>
+                </div>
+
+                <div class="sls-hero-trust-grid">
                     <div class="sls-hero-trust-item">
                         @IconHelper.Svg("clock", 17)
                         <span>24/7 Ticket Submission</span>
                     </div>
                     <div class="sls-hero-trust-item">
-                        @IconHelper.Svg("headphones", 17)
+                        @IconHelper.Svg("cpu", 17)
                         <span>Server &amp; Technical Assistance</span>
                     </div>
                     <div class="sls-hero-trust-item">
                         @IconHelper.Svg("shield-check", 17)
                         <span>Secure Support Communication</span>
                     </div>
-                </div>
-
-                <div class="sls-hero-ctas" style="margin-bottom: 0;">
-                    <a href="https://support.celexsa.com/" target="_blank" rel="noreferrer" class="btn-sls-red">
-                        @IconHelper.Svg("headphones", 17)
-                        Create a 24/7 Ticket
-                        @IconHelper.Svg("arrow-right", 16)
-                    </a>
                 </div>
             </div>
 
@@ -59,100 +59,109 @@
 
 <section id="contact-form" class="section-blush">
     <div class="sls-container">
-        <div class="sls-mig-split" style="align-items: center;">
-            <div class="sls-form-card" style="margin: 0; max-width: 100%;">
-                <div class="sls-form-head" style="text-align: left;">
-                    <span class="eyebrow-pill">ORDER &amp; INQUIRY</span>
-                    <h2>Send Us Your Requirements</h2>
-                    <p>
-                        @(!string.IsNullOrEmpty(Model.SpecsParam)
-                            ? "Your selected VPS configuration has been pre-filled below."
-                            : "Fields marked with * are required.")
-                    </p>
-                </div>
-
-                @if (TempData["ContactSuccessName"] is string successName)
-                {
-                    <div class="sls-form-success">
-                        <div style="margin-bottom: 0.5rem;">@IconHelper.Svg("check-circle-2", 28)</div>
-                        <div>
-                            Thank you, @successName! Your inquiry has been sent to our 24×7 provisioning desk.
-                            We will reply to @TempData["ContactSuccessEmail"] shortly.
-                        </div>
-                    </div>
-                }
-                else
-                {
-                    <form asp-controller="Home" asp-action="SubmitContact" method="post">
-                        @Html.AntiForgeryToken()
-                        <input type="hidden" name="specsParam" value="@Model.SpecsParam" />
-                        <div asp-validation-summary="ModelOnly" style="color: #dc2626; margin-bottom: 1rem; font-size: 0.9rem;"></div>
-                        <div class="sls-form-grid-2">
-                            <div class="sls-field">
-                                <label for="c-name">Full Name *</label>
-                                <input id="c-name" name="Name" required class="sls-input" placeholder="John Doe" value="@Model.Form.Name" />
-                            </div>
-                            <div class="sls-field">
-                                <label for="c-email">Email *</label>
-                                <input id="c-email" name="Email" type="email" required class="sls-input" placeholder="john@company.com" value="@Model.Form.Email" />
-                            </div>
-                            <div class="sls-field">
-                                <label for="c-phone">Phone Number *</label>
-                                <input id="c-phone" name="Phone" type="tel" required class="sls-input" placeholder="+91 98765 43210" value="@Model.Form.Phone" />
-                            </div>
-                            <div class="sls-field">
-                                <label for="c-company">Company Name</label>
-                                <input id="c-company" name="Company" class="sls-input" placeholder="Acme Tech" value="@Model.Form.Company" />
-                            </div>
-                        </div>
-
-                        <div class="sls-field" style="margin-bottom: 1.5rem;">
-                            <label for="c-msg">Message</label>
-                            <textarea
-                                id="c-msg"
-                                name="Message"
-                                class="sls-textarea"
-                                style="min-height: 150px;"
-                                placeholder="Describe your VPS specs, OS preference, or support request..."
-                            >@Model.Form.Message</textarea>
-                        </div>
-
-                        <button type="submit" class="btn-sls-red" style="width: 100%;">
-                            Submit Request @IconHelper.Svg("arrow-right", 16)
-                        </button>
-                    </form>
-                }
+        <div class="sls-form-card">
+            <div class="sls-form-head">
+                <span class="eyebrow-pill">ORDER &amp; INQUIRY</span>
+                <h2>Send Us Your Requirements</h2>
+                <p>
+                    @(!string.IsNullOrEmpty(Model.SpecsParam)
+                        ? "Your selected VPS configuration has been pre-filled below."
+                        : "Fields marked with * are required.")
+                </p>
             </div>
 
-            <div class="sls-visit-card">
-                <h3 class="sls-visit-title">Visit us</h3>
-                <div class="sls-visit-rows">
-                    <div class="sls-visit-row">
-                        <span class="sls-visit-icon">@IconHelper.Svg("building", 18)</span>
-                        <div>
-                            <span class="sls-visit-label">MANAGED BY</span>
-                            <p class="sls-visit-value">CELEXSA Technologies</p>
+            @if (TempData["ContactSuccessName"] is string successName)
+            {
+                <div class="sls-form-success">
+                    <div style="margin-bottom: 0.5rem;">@IconHelper.Svg("check-circle-2", 28)</div>
+                    <div>
+                        Thank you, @successName! Your inquiry has been sent to our 24×7 provisioning desk.
+                        We will reply to @TempData["ContactSuccessEmail"] shortly.
+                    </div>
+                </div>
+            }
+            else
+            {
+                <form asp-controller="Home" asp-action="SubmitContact" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="specsParam" value="@Model.SpecsParam" />
+                    <div asp-validation-summary="ModelOnly" style="color: #dc2626; margin-bottom: 1rem; font-size: 0.9rem;"></div>
+                    <div class="sls-form-grid-2">
+                        <div class="sls-field">
+                            <label for="c-name">Full Name *</label>
+                            <input id="c-name" name="Name" required class="sls-input" placeholder="John Doe" value="@Model.Form.Name" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="c-email">Email *</label>
+                            <input id="c-email" name="Email" type="email" required class="sls-input" placeholder="john@company.com" value="@Model.Form.Email" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="c-phone">Phone Number *</label>
+                            <input id="c-phone" name="Phone" type="tel" required class="sls-input" placeholder="+91 98765 43210" value="@Model.Form.Phone" />
+                        </div>
+                        <div class="sls-field">
+                            <label for="c-company">Company Name</label>
+                            <input id="c-company" name="Company" class="sls-input" placeholder="Acme Tech" value="@Model.Form.Company" />
                         </div>
                     </div>
 
-                    <div class="sls-visit-row">
-                        <span class="sls-visit-icon">@IconHelper.Svg("map-pin", 18)</span>
-                        <div>
-                            <span class="sls-visit-label">ADDRESS</span>
-                            <p class="sls-visit-value">
-                                2/609, Rajiv Gandhi Salai, Seevaram, Thoraipakkam, Tamil Nadu 600097
-                            </p>
-                        </div>
+                    <div class="sls-field">
+                        <label for="c-msg">Message *</label>
+                        <textarea
+                            id="c-msg"
+                            name="Message"
+                            required
+                            class="sls-textarea"
+                            style="min-height: 150px;"
+                            placeholder="Tell us about your KVM VPS Server, Server Management, Server Migration, or general enquiry..."
+                        >@Model.Form.Message</textarea>
                     </div>
 
-                    <div class="sls-visit-row">
-                        <span class="sls-visit-icon">@IconHelper.Svg("phone", 18)</span>
-                        <div>
-                            <span class="sls-visit-label">CALL US</span>
-                            <p class="sls-visit-value">
-                                <a href="tel:+917401666633">+91 7401 6666 33</a>
-                            </p>
-                        </div>
+                    <label class="sls-consent-row">
+                        <input type="checkbox" name="Consent" value="true" checked />
+                        <span>
+                            I would like to be contacted about my enquiry, and to receive offers and
+                            promotions from SuperVPSServers.com by email and WhatsApp.
+                        </span>
+                    </label>
+
+                    <div class="sls-form-submit-wrap">
+                        <button type="submit" class="btn-sls-red" style="padding: 0.95rem 2.4rem;">
+                            Submit Request @IconHelper.Svg("arrow-right", 16)
+                        </button>
+                    </div>
+                </form>
+            }
+        </div>
+
+        <div class="sls-visit-card sls-visit-card--horizontal">
+            <h3 class="sls-visit-title">Visit us</h3>
+            <div class="sls-visit-rows">
+                <div class="sls-visit-row">
+                    <span class="sls-visit-icon">@IconHelper.Svg("building", 18)</span>
+                    <div>
+                        <span class="sls-visit-label">MANAGED BY</span>
+                        <p class="sls-visit-value">CELEXSA Technologies</p>
+                    </div>
+                </div>
+
+                <div class="sls-visit-row">
+                    <span class="sls-visit-icon">@IconHelper.Svg("map-pin", 18)</span>
+                    <div>
+                        <span class="sls-visit-label">ADDRESS</span>
+                        <p class="sls-visit-value">
+                            2/609, Rajiv Gandhi Salai, Seevaram, Thoraipakkam, Tamil Nadu 600097
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sls-visit-row">
+                    <span class="sls-visit-icon">@IconHelper.Svg("phone", 18)</span>
+                    <div>
+                        <span class="sls-visit-label">CALL US</span>
+                        <p class="sls-visit-value">
+                            <a href="tel:+917401666633">+91 7401 6666 33</a>
+                        </p>
                     </div>
                 </div>
             </div>

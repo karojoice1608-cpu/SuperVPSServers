@@ -1,10 +1,18 @@
 .sls-hero {
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 94px);
+  min-height: calc(100svh - 94px);
   background: linear-gradient(105deg, #060913 0%, #0b1228 48%, #152c68 78%, #2563eb 100%);
   background-color: #060913;
   color: #ffffff;
   padding: 4.5rem 0 4.75rem;
+}
+
+.sls-hero > .sls-container {
+  width: 100%;
 }
 
 .sls-hero-grid {
@@ -271,6 +279,9 @@
 }
 
 @media (max-width: 1024px) {
+  .sls-hero {
+    min-height: auto;
+  }
   .sls-hero-grid {
     grid-template-columns: 1fr;
   }

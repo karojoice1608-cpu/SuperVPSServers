@@ -197,7 +197,8 @@
   padding-left: 2.25rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
 }
 
 .sls-calc-tag {
@@ -224,8 +225,9 @@
 .sls-calc-price-row {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   gap: 0.45rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 1.5rem;
 }
 
 .sls-calc-price {
